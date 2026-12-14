@@ -58,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -509,34 +510,21 @@ private fun StreamLauncherDock(
     onPickLocalVideo: () -> Unit,
     onPickLocalPlaylist: () -> Unit
 ) {
-    // The whole dock is one frosted squircle card; the field sits on the variant
-    // surface so the input reads as a well rather than another panel.
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(SmoothCornerShape(24.dp))
+            .clip(SmoothCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surfaceContainer)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.url_input_label),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = "YouTube · HLS · MP4",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            Text(
+                text = stringResource(R.string.url_input_label),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
 
             OutlinedTextField(
                 value = urlInput,
@@ -545,7 +533,9 @@ private fun StreamLauncherDock(
                     Text(
                         text = stringResource(R.string.url_input_placeholder),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
                 leadingIcon = {
@@ -589,10 +579,10 @@ private fun StreamLauncherDock(
                 keyboardActions = KeyboardActions(onGo = { onPlayClick() }),
                 shape = SmoothCornerShape(14.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                    focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
                     unfocusedBorderColor = Color.Transparent,
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                     cursorColor = MaterialTheme.colorScheme.primary
                 ),
                 modifier = Modifier
@@ -617,78 +607,40 @@ private fun StreamLauncherDock(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 PrimaryButton(
                     text = stringResource(R.string.btn_play_stream),
                     onClick = onPlayClick,
                     modifier = Modifier
-                        .weight(1.35f)
-                        .height(50.dp)
+                        .weight(1f)
+                        .height(48.dp)
                         .testTag("play_stream_button")
                 )
-
-                Pressable(
+                DockIconButton(
+                    icon = Icons.Filled.FolderOpen,
+                    contentDescription = stringResource(R.string.btn_pick_local_video),
                     onClick = onPickLocalVideo,
-                    modifier = Modifier
-                        .weight(0.9f)
-                        .height(50.dp)
-                        .clip(SmoothCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .testTag("pick_local_video_button")
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.FolderOpen,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(17.dp)
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            text = "File",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-
-                Pressable(
+                    tag = "pick_local_video_button"
+                )
+                DockIconButton(
+                    icon = Icons.AutoMirrored.Filled.QueueMusic,
+                    contentDescription = stringResource(R.string.btn_queue_local_files),
                     onClick = onPickLocalPlaylist,
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(SmoothCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .testTag("pick_local_playlist_button")
-                ) {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.QueueMusic,
-                            contentDescription = stringResource(R.string.btn_queue_local_files),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
+                    tag = "pick_local_playlist_button"
+                )
             }
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(top = 2.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Icon(
                     imageVector = Icons.Filled.Share,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp)
+                    modifier = Modifier.size(13.dp)
                 )
                 Text(
                     text = stringResource(R.string.section_youtube_share_tip),
@@ -697,6 +649,32 @@ private fun StreamLauncherDock(
                     maxLines = 2
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun DockIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    tag: String
+) {
+    Pressable(
+        onClick = onClick,
+        modifier = Modifier
+            .size(48.dp)
+            .clip(SmoothCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .testTag(tag)
+    ) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }
