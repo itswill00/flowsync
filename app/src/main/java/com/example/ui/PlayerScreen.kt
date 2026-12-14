@@ -802,13 +802,27 @@ fun PlayerScreen(
                         .fillMaxWidth()
                         .height(stageBounds.consoleHeightDp.dp)
                 }
-                PortraitStudioConsole(
-                    uiState = uiState,
-                    onUpdateSvpConfig = onUpdateSvpConfig,
-                    onOpenSvpSheet = { showQuickSvpSheet = true },
-                    onOpenYouTubeVerify = onOpenYouTubeVerify,
-                    modifier = consoleModifier
-                )
+                val openQuickSheet = remember { { showQuickSvpSheet = true } }
+                Column(
+                    modifier = consoleModifier.background(MaterialTheme.colorScheme.background)
+                ) {
+                    PlayerTelemetryStrip(
+                        telemetry = telemetry,
+                        modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)
+                    )
+                    PortraitStudioConsole(
+                        config = config,
+                        errorMessage = uiState.errorMessage,
+                        hasMedia = media != null,
+                        isYouTubeError = uiState.isYouTubeError,
+                        onUpdateSvpConfig = onUpdateSvpConfig,
+                        onOpenSvpSheet = openQuickSheet,
+                        onOpenYouTubeVerify = onOpenYouTubeVerify,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    )
+                }
             }
         }
     }

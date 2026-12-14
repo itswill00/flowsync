@@ -1,5 +1,7 @@
 package com.example.data
 
+import androidx.compose.runtime.Immutable
+
 enum class TargetFpsMode(val label: String, val shortLabel: String, val fixedFps: Float?, val multiplier: Float?) {
     MATCH_DISPLAY("Match Display", "Auto Hz", null, null),
     FPS_60("60 FPS", "60", 60f, null),
@@ -246,6 +248,7 @@ data class SvpConfig(
     val subtitleStyle: SubtitleStyleConfig = SubtitleStyleConfig()
 )
 
+@Immutable
 data class GpuCapabilities(
     val glVendor: String = "Detecting…",
     val glRenderer: String = "Initializing OpenGL ES…",
@@ -263,6 +266,7 @@ data class GpuCapabilities(
     val optimizationNote: String = "Profiling GPU shader throughput and CPU cores…"
 )
 
+@Immutable
 data class InterpolationTelemetry(
     val sourceFps: Float = 24f,
     val outputFps: Float = 0f,

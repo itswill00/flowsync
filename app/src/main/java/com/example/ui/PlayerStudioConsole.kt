@@ -69,6 +69,7 @@ import com.example.R
 import com.example.data.ArtifactMasking
 import com.example.data.ComputeBackend
 import com.example.data.GpuCapabilities
+import com.example.data.InterpolationTelemetry
 import com.example.data.MotionVectorGrid
 import com.example.data.PictureTuningConfig
 import com.example.data.SvpConfig
@@ -81,21 +82,21 @@ import kotlin.math.roundToInt
 
 @Composable
 internal fun PortraitStudioConsole(
-    uiState: FlowSyncUiState,
+    config: SvpConfig,
+    errorMessage: String?,
+    hasMedia: Boolean,
+    isYouTubeError: Boolean,
     onUpdateSvpConfig: ((SvpConfig) -> SvpConfig) -> Unit,
     onOpenSvpSheet: () -> Unit,
     onOpenYouTubeVerify: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val config = uiState.svpConfig
-    val telemetry = uiState.telemetry
-
     LazyColumn(
         modifier = modifier.background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(start = 16.dp, top = 6.dp, end = 16.dp, bottom = 96.dp),
+        contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        if (!uiState.errorMessage.isNullOrBlank() && uiState.currentMedia != null) {
+        if (!errorMessage.isNullOrBlank() && hasMedia) {
             item {
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,
@@ -107,11 +108,11 @@ internal fun PortraitStudioConsole(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Text(
-                            text = uiState.errorMessage,
+                            text = errorMessage,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
-                        if (uiState.isYouTubeError) {
+                        if (isYouTubeError) {
                             Button(
                                 onClick = onOpenYouTubeVerify,
                                 colors = ButtonDefaults.buttonColors(
@@ -131,58 +132,6 @@ internal fun PortraitStudioConsole(
                             }
                         }
                     }
-                }
-            }
-        }
-
-        // Live status: one quiet line and a sparkline, not a dashboard card.
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 2.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                FpsSparklineChart(
-                    history = telemetry.fpsHistory,
-                    targetFps = telemetry.targetFps,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(42.dp)
-                )
-                Spacer(Modifier.width(16.dp))
-                Column(horizontalAlignment = Alignment.End) {
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(
-                            text = String.format(Locale.US, "%.0f", telemetry.sourceFps),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.alignByBaseline()
-                        )
-                        Text(
-                            text = " \u2192 ",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.alignByBaseline()
-                        )
-                        Text(
-                            text = String.format(Locale.US, "%.0f", telemetry.outputFps),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.alignByBaseline()
-                        )
-                        Text(
-                            text = " fps",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.alignByBaseline()
-                        )
-                    }
-                    Text(
-                        text = "${telemetry.activeBackendLabel} · ${String.format(Locale.US, "%.1f", telemetry.flowComputeMs)} ms",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
             }
         }
@@ -367,6 +316,59 @@ private fun QuickAction(
                 modifier = Modifier.size(20.dp)
             )
             Text(text = label, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+internal fun PlayerTelemetryStrip(
+    telemetry: InterpolationTelemetry,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        FpsSparklineChart(
+            history = telemetry.fpsHistory,
+            targetFps = telemetry.targetFps,
+            modifier = Modifier
+                .weight(1f)
+                .height(42.dp)
+        )
+        Spacer(Modifier.width(16.dp))
+        Column(horizontalAlignment = Alignment.End) {
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    text = String.format(Locale.US, "%.0f", telemetry.sourceFps),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.alignByBaseline()
+                )
+                Text(
+                    text = " \u2192 ",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.alignByBaseline()
+                )
+                Text(
+                    text = String.format(Locale.US, "%.0f", telemetry.outputFps),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.alignByBaseline()
+                )
+                Text(
+                    text = " fps",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.alignByBaseline()
+                )
+            }
+            Text(
+                text = "${telemetry.activeBackendLabel} · ${String.format(Locale.US, "%.1f", telemetry.flowComputeMs)} ms",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
