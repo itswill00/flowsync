@@ -90,7 +90,7 @@ fun EngineLabScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 840.dp),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 18.dp),
+            contentPadding = PaddingValues(start = 20.dp, top = 18.dp, end = 20.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             // Masthead: a quiet title block instead of the old kicker eyebrow, so the

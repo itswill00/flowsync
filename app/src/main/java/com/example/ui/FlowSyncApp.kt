@@ -2,6 +2,7 @@ package com.example.ui
 
 import android.view.Surface
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
@@ -128,8 +130,11 @@ fun FlowSyncApp(
     }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val useNavRail = maxWidth >= 600.dp
         val showChrome = !uiState.isFullscreen && !uiState.isInPictureInPicture
+        // The player is a full-bleed surface with its own transport bar; a floating
+        // nav on top would cover the seek row, so it is hidden there, the same way
+        // a player route hides the shell nav.
+        val showNav = showChrome && uiState.activeTab != AppTab.PLAYER
 
         val navItems = NAV_ITEMS.map { item ->
             GlassNavItem(
@@ -141,10 +146,6 @@ fun FlowSyncApp(
         }
         val activeIndex = NAV_ITEMS.indexOfFirst { it.tab == uiState.activeTab }.coerceAtLeast(0)
         val navBackdrop = rememberAppBackdrop()
-        // Sample the page behind the pill only when it can show through. Wrapping
-        // the live video surface in a graphics layer is never worth the risk, so
-        // the player tab falls back to the flat frosted surface.
-        val sampleNavBackdrop = showChrome && uiState.activeTab != AppTab.PLAYER
 
         // Single unified Scaffold keeps ActiveTabContent (and SvpPlayerSurface / GLSurfaceView)
         // in the exact same composition slot across portrait, landscape, fullscreen, and PiP transitions,
@@ -155,107 +156,95 @@ fun FlowSyncApp(
                 WindowInsets(0, 0, 0, 0)
             } else {
                 WindowInsets.safeDrawing
-            },
-            bottomBar = {
-                if (showChrome && !useNavRail) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
-                        contentAlignment = Alignment.BottomCenter
-                    ) {
-                        AppGlassNav(
-                            items = navItems,
-                            activeIndex = activeIndex,
-                            onSelect = { onSelectTab(NAV_ITEMS[it].tab) },
-                            modifier = Modifier.fillMaxWidth(),
-                            backdrop = if (sampleNavBackdrop) navBackdrop else null
-                        )
-                    }
-                }
             }
         ) { innerPadding ->
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-            ) {
-                if (showChrome && useNavRail) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        // The page background is painted after the backdrop recorder so
+                        // the glass samples it; otherwise the layer is transparent and
+                        // the pill only tints the sharp text behind it.
+                        .then(if (showNav) Modifier.appBackdrop(navBackdrop) else Modifier)
+                        .background(MaterialTheme.colorScheme.background)
+                ) {
+                    // Stable keyed slot guarantees PlayerScreen & GLSurfaceView resize seamlessly without disposal
+                    key("flowsync_primary_content_slot") {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        ) {
+                            ActiveTabContent(
+                                uiState = uiState,
+                                displayRefreshRates = displayRefreshRates,
+                                maxDisplayHz = maxDisplayHz,
+                                onSelectTab = onSelectTab,
+                                onSetThemeMode = onSetThemeMode,
+                                onUrlChange = onUrlChange,
+                                onPlayUrl = onPlayUrl,
+                                onPickLocalVideo = onPickLocalVideo,
+                                onPickLocalPlaylist = onPickLocalPlaylist,
+                                onDeleteRecent = onDeleteRecent,
+                                onPlayShowcaseQueue = onPlayShowcaseQueue,
+                                onEnqueueItem = onEnqueueItem,
+                                onPlayNextInQueue = onPlayNextInQueue,
+                                onPlayPreviousInQueue = onPlayPreviousInQueue,
+                                onPlayQueueIndex = onPlayQueueIndex,
+                                onRemoveFromQueue = onRemoveFromQueue,
+                                onClearQueue = onClearQueue,
+                                onEnterPip = onEnterPip,
+                                onDismissResumeNotice = onDismissResumeNotice,
+                                onAttachSurface = onAttachSurface,
+                                onDetachSurface = onDetachSurface,
+                                onCapabilitiesDetected = onCapabilitiesDetected,
+                                onTelemetryUpdate = onTelemetryUpdate,
+                                onTogglePlayPause = onTogglePlayPause,
+                                onSeekTo = onSeekTo,
+                                onSeekBy = onSeekBy,
+                                onSelectQuality = onSelectQuality,
+                                onSetPlaybackSpeed = onSetPlaybackSpeed,
+                                onToggleFullscreen = onToggleFullscreen,
+                                onSetFullscreenScaleMode = onSetFullscreenScaleMode,
+                                onZoomPanChanged = onZoomPanChanged,
+                                onResetZoomPan = onResetZoomPan,
+                                onSelectAudioTrack = onSelectAudioTrack,
+                                onSelectSubtitleTrack = onSelectSubtitleTrack,
+                                onDisableSubtitles = onDisableSubtitles,
+                                onPickSubtitleFile = onPickSubtitleFile,
+                                onSearchOnlineSubtitles = onSearchOnlineSubtitles,
+                                onFetchOnlineSubtitlesForMatch = onFetchOnlineSubtitlesForMatch,
+                                onClearOnlineSubtitleMatch = onClearOnlineSubtitleMatch,
+                                onLoadOnlineSubtitle = onLoadOnlineSubtitle,
+                                onLoadOnlineSubtitleFromUrl = onLoadOnlineSubtitleFromUrl,
+                                onUpdateSubtitleStyle = onUpdateSubtitleStyle,
+                                onResetSubtitleStyle = onResetSubtitleStyle,
+                                onUpdatePictureTuning = onUpdatePictureTuning,
+                                onResetPictureTuning = onResetPictureTuning,
+                                onRunHardwareBenchmark = onRunHardwareBenchmark,
+                                onApplyBenchmarkRecommendation = onApplyBenchmarkRecommendation,
+                                onUpdateSvpConfig = onUpdateSvpConfig,
+                                onOpenYouTubeVerify = {
+                                    if (uiState.isFullscreen) onToggleFullscreen(false)
+                                    onOpenYouTubeVerify()
+                                }
+                            )
+                        }
+                    }
+                }
+
+                if (showNav) {
                     AppGlassNav(
                         items = navItems,
                         activeIndex = activeIndex,
                         onSelect = { onSelectTab(NAV_ITEMS[it].tab) },
-                        backdrop = if (sampleNavBackdrop) navBackdrop else null,
-                        vertical = true,
+                        backdrop = navBackdrop,
                         modifier = Modifier
-                            .align(Alignment.CenterVertically)
-                            .padding(12.dp)
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(horizontal = 20.dp, vertical = 14.dp)
                     )
-                }
-
-                // Stable keyed slot guarantees PlayerScreen & GLSurfaceView resize seamlessly without disposal
-                key("flowsync_primary_content_slot") {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .then(if (sampleNavBackdrop) Modifier.appBackdrop(navBackdrop) else Modifier)
-                    ) {
-                        ActiveTabContent(
-                            uiState = uiState,
-                            displayRefreshRates = displayRefreshRates,
-                            maxDisplayHz = maxDisplayHz,
-                            onSelectTab = onSelectTab,
-                            onSetThemeMode = onSetThemeMode,
-                            onUrlChange = onUrlChange,
-                            onPlayUrl = onPlayUrl,
-                            onPickLocalVideo = onPickLocalVideo,
-                            onPickLocalPlaylist = onPickLocalPlaylist,
-                            onDeleteRecent = onDeleteRecent,
-                            onPlayShowcaseQueue = onPlayShowcaseQueue,
-                            onEnqueueItem = onEnqueueItem,
-                            onPlayNextInQueue = onPlayNextInQueue,
-                            onPlayPreviousInQueue = onPlayPreviousInQueue,
-                            onPlayQueueIndex = onPlayQueueIndex,
-                            onRemoveFromQueue = onRemoveFromQueue,
-                            onClearQueue = onClearQueue,
-                            onEnterPip = onEnterPip,
-                            onDismissResumeNotice = onDismissResumeNotice,
-                            onAttachSurface = onAttachSurface,
-                            onDetachSurface = onDetachSurface,
-                            onCapabilitiesDetected = onCapabilitiesDetected,
-                            onTelemetryUpdate = onTelemetryUpdate,
-                            onTogglePlayPause = onTogglePlayPause,
-                            onSeekTo = onSeekTo,
-                            onSeekBy = onSeekBy,
-                            onSelectQuality = onSelectQuality,
-                            onSetPlaybackSpeed = onSetPlaybackSpeed,
-                            onToggleFullscreen = onToggleFullscreen,
-                            onSetFullscreenScaleMode = onSetFullscreenScaleMode,
-                            onZoomPanChanged = onZoomPanChanged,
-                            onResetZoomPan = onResetZoomPan,
-                            onSelectAudioTrack = onSelectAudioTrack,
-                            onSelectSubtitleTrack = onSelectSubtitleTrack,
-                            onDisableSubtitles = onDisableSubtitles,
-                            onPickSubtitleFile = onPickSubtitleFile,
-                            onSearchOnlineSubtitles = onSearchOnlineSubtitles,
-                            onFetchOnlineSubtitlesForMatch = onFetchOnlineSubtitlesForMatch,
-                            onClearOnlineSubtitleMatch = onClearOnlineSubtitleMatch,
-                            onLoadOnlineSubtitle = onLoadOnlineSubtitle,
-                            onLoadOnlineSubtitleFromUrl = onLoadOnlineSubtitleFromUrl,
-                            onUpdateSubtitleStyle = onUpdateSubtitleStyle,
-                            onResetSubtitleStyle = onResetSubtitleStyle,
-                            onUpdatePictureTuning = onUpdatePictureTuning,
-                            onResetPictureTuning = onResetPictureTuning,
-                            onRunHardwareBenchmark = onRunHardwareBenchmark,
-                            onApplyBenchmarkRecommendation = onApplyBenchmarkRecommendation,
-                            onUpdateSvpConfig = onUpdateSvpConfig,
-                            onOpenYouTubeVerify = {
-                                if (uiState.isFullscreen) onToggleFullscreen(false)
-                                onOpenYouTubeVerify()
-                            }
-                        )
-                    }
                 }
             }
         }
