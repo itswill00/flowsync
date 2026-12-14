@@ -3,6 +3,16 @@ plugins {
   alias(libs.plugins.kotlin.compose)
 }
 
+// Keep builds distinguishable and update-friendly. The defaults are a tidy
+// semantic version for this release line; override per build with
+// -PflowsyncVersionName=... and -PflowsyncVersionCode=... (for example a
+// date-stamped test build). Values are computed at configuration time, so the
+// configuration cache keeps them stable within a build.
+val flowsyncVersionName: String =
+  (findProperty("flowsyncVersionName") as String?) ?: "2.0"
+val flowsyncVersionCode: Int =
+  (findProperty("flowsyncVersionCode") as String?)?.toInt() ?: 2
+
 android {
   namespace = "com.example"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
@@ -11,8 +21,8 @@ android {
     applicationId = "com.aistudio.flowsync.xvmkqr"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = flowsyncVersionCode
+    versionName = flowsyncVersionName
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
