@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -24,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.RestartAlt
@@ -45,6 +47,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,6 +63,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.components.Pressable
 import com.example.ui.theme.SmoothCornerShape
 import com.example.R
 import com.example.data.ArtifactMasking
@@ -88,16 +92,14 @@ internal fun PortraitStudioConsole(
 
     LazyColumn(
         modifier = modifier.background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        contentPadding = PaddingValues(start = 16.dp, top = 6.dp, end = 16.dp, bottom = 96.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Error banner if playback failed mid-stream
         if (!uiState.errorMessage.isNullOrBlank() && uiState.currentMedia != null) {
             item {
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,
                     shape = SmoothCornerShape(16.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.25f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -133,253 +135,73 @@ internal fun PortraitStudioConsole(
             }
         }
 
-        // 1. Live Optical Telemetry Instrument Card
+        // Live status: one quiet line and a sparkline, not a dashboard card.
         item {
-            Surface(
-                shape = SmoothCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(
-                                text = "Playback stats",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(
-                                    text = String.format(Locale.US, "%.1f", telemetry.sourceFps),
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.alignByBaseline()
-                                )
-                                Text(
-                                    text = "→",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.alignByBaseline()
-                                )
-                                Text(
-                                    text = "${String.format(Locale.US, "%.1f", telemetry.outputFps)} FPS",
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.alignByBaseline()
-                                )
-                            }
-                        }
-
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceVariant,
-                            shape = RoundedCornerShape(50),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(5.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(6.dp)
-                                        .clip(CircleShape)
-                                        .background(
-                                            if (telemetry.isUsingGpuFlow) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.tertiary
-                                            }
-                                        )
-                                )
-                                Text(
-                                    text = telemetry.activeBackendLabel,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-                    }
-
-                    FpsSparklineChart(
-                        history = telemetry.fpsHistory,
-                        targetFps = telemetry.targetFps,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(58.dp)
-                    )
-
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        TelemetryMiniStat("Flow", String.format(Locale.US, "%.2f ms", telemetry.flowComputeMs))
-                        TelemetryMiniStat("Frame", String.format(Locale.US, "%.1f ms", telemetry.frameTimeMs))
-                        TelemetryMiniStat("Synth", telemetry.interpolatedFramesTotal.toString())
-                        TelemetryMiniStat(
-                            if (uiState.isVerticalVideo) "9:16" else "RES",
-                            "${uiState.videoWidth}×${uiState.videoHeight}"
+                FpsSparklineChart(
+                    history = telemetry.fpsHistory,
+                    targetFps = telemetry.targetFps,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(42.dp)
+                )
+                Spacer(Modifier.width(16.dp))
+                Column(horizontalAlignment = Alignment.End) {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(
+                            text = String.format(Locale.US, "%.0f", telemetry.sourceFps),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.alignByBaseline()
+                        )
+                        Text(
+                            text = " \u2192 ",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.alignByBaseline()
+                        )
+                        Text(
+                            text = String.format(Locale.US, "%.0f", telemetry.outputFps),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.alignByBaseline()
+                        )
+                        Text(
+                            text = " fps",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.alignByBaseline()
                         )
                     }
-                }
-            }
-        }
-
-        // 2. Target Frame Rate Selector
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
                     Text(
-                        text = stringResource(R.string.label_target_fps).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "PANEL ${uiState.gpuCapabilities.maxDisplayHz.toInt()} HZ",
+                        text = "${telemetry.activeBackendLabel} · ${String.format(Locale.US, "%.1f", telemetry.flowComputeMs)} ms",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(TargetFpsMode.entries) { mode ->
-                        val selected = config.targetFpsMode == mode
-                        Surface(
-                            onClick = { onUpdateSvpConfig { it.copy(targetFpsMode = mode) } },
-                            shape = SmoothCornerShape(12.dp),
-                            color = if (selected) {
-                                MaterialTheme.colorScheme.onSurface
-                            } else {
-                                MaterialTheme.colorScheme.surface
-                            },
-                            border = BorderStroke(
-                                1.dp,
-                                if (selected) {
-                                    MaterialTheme.colorScheme.onSurface
-                                } else {
-                                    MaterialTheme.colorScheme.outlineVariant
-                                }
-                            ),
-                            modifier = Modifier.testTag("quick_fps_${mode.name.lowercase()}")
-                        ) {
-                            Text(
-                                text = mode.label,
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (selected) {
-                                    MaterialTheme.colorScheme.surface
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
-                            )
-                        }
-                    }
-                }
             }
         }
 
-        // 3. Tactile Compute Engine Segmented Control
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "Compute",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    shape = SmoothCornerShape(14.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        ComputeBackend.entries.forEach { backend ->
-                            val selected = config.computeBackend == backend
-                            Surface(
-                                onClick = { onUpdateSvpConfig { it.copy(computeBackend = backend) } },
-                                shape = SmoothCornerShape(10.dp),
-                                color = if (selected) {
-                                    MaterialTheme.colorScheme.surface
-                                } else {
-                                    Color.Transparent
-                                },
-                                border = if (selected) {
-                                    BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                                } else null,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("quick_backend_${backend.shortLabel.lowercase()}")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-                                    horizontalArrangement = Arrangement.Center,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    if (selected) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(6.dp)
-                                                .clip(CircleShape)
-                                                .background(MaterialTheme.colorScheme.primary)
-                                        )
-                                        Spacer(Modifier.width(6.dp))
-                                    }
-                                    Text(
-                                        text = backend.shortLabel,
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = if (selected) {
-                                            MaterialTheme.colorScheme.onSurface
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        }
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // 4. Inspection & Tuning Strip
+        // The four things worth one tap.
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                QuickToggleTile(
+                QuickAction(
                     icon = Icons.Filled.Compare,
-                    label = "Split A/B",
+                    label = "Compare",
                     active = config.splitScreenCompare,
                     onClick = { onUpdateSvpConfig { it.copy(splitScreenCompare = !it.splitScreenCompare) } },
                     tag = "quick_toggle_split",
                     modifier = Modifier.weight(1f)
                 )
-                QuickToggleTile(
+                QuickAction(
                     icon = Icons.Filled.GridOn,
                     label = "Vectors",
                     active = config.showMotionVectors,
@@ -387,15 +209,15 @@ internal fun PortraitStudioConsole(
                     tag = "quick_toggle_vectors",
                     modifier = Modifier.weight(1f)
                 )
-                QuickToggleTile(
+                QuickAction(
                     icon = Icons.Filled.Visibility,
-                    label = "HUD",
+                    label = "Stats",
                     active = config.showTelemetryHud,
                     onClick = { onUpdateSvpConfig { it.copy(showTelemetryHud = !it.showTelemetryHud) } },
                     tag = "quick_toggle_hud",
                     modifier = Modifier.weight(1f)
                 )
-                QuickToggleTile(
+                QuickAction(
                     icon = Icons.Filled.Tune,
                     label = "Tune",
                     active = !config.pictureTuning.isNeutral,
@@ -405,11 +227,114 @@ internal fun PortraitStudioConsole(
                 )
             }
         }
+
+        item {
+            ConsoleChoiceRow(
+                label = stringResource(R.string.label_target_fps),
+                options = TargetFpsMode.entries,
+                selected = { config.targetFpsMode == it },
+                labelOf = { it.label },
+                tagOf = { "quick_fps_${it.name.lowercase()}" },
+                onSelect = { mode -> onUpdateSvpConfig { it.copy(targetFpsMode = mode) } }
+            )
+        }
+
+        item {
+            ConsoleChoiceRow(
+                label = stringResource(R.string.label_compute_backend),
+                options = ComputeBackend.entries,
+                selected = { config.computeBackend == it },
+                labelOf = { it.shortLabel },
+                tagOf = { "quick_backend_${it.shortLabel.lowercase()}" },
+                onSelect = { backend -> onUpdateSvpConfig { it.copy(computeBackend = backend) } }
+            )
+        }
+
+        // The rest of the tuning lives in the sheet; this is the single clear door.
+        item {
+            Pressable(onClick = onOpenSvpSheet, modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(SmoothCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "All motion settings",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun QuickToggleTile(
+private fun <T> ConsoleChoiceRow(
+    label: String,
+    options: List<T>,
+    selected: (T) -> Boolean,
+    labelOf: (T) -> String,
+    tagOf: (T) -> String,
+    onSelect: (T) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(options) { option ->
+                PlayerChip(
+                    label = labelOf(option),
+                    selected = selected(option),
+                    onClick = { onSelect(option) },
+                    tag = tagOf(option)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayerChip(label: String, selected: Boolean, onClick: () -> Unit, tag: String) {
+    val bg by animateColorAsState(
+        targetValue = if (selected) {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        label = "playerChipBg"
+    )
+    val fg by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+        label = "playerChipFg"
+    )
+    Pressable(onClick = onClick, modifier = Modifier.testTag(tag)) {
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(percent = 50))
+                .background(bg)
+                .padding(horizontal = 14.dp, vertical = 8.dp)
+        ) {
+            Text(text = label, color = fg, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun QuickAction(
     icon: ImageVector,
     label: String,
     active: Boolean,
@@ -417,66 +342,32 @@ private fun QuickToggleTile(
     tag: String,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        onClick = onClick,
-        shape = SmoothCornerShape(14.dp),
-        color = if (active) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surface
-        },
-        border = BorderStroke(
-            1.dp,
-            if (active) {
-                MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
-            } else {
-                MaterialTheme.colorScheme.outlineVariant
-            }
-        ),
-        modifier = modifier.testTag(tag)
-    ) {
+    val tint by animateColorAsState(
+        targetValue = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        label = "quickActionTint"
+    )
+    val bg by animateColorAsState(
+        targetValue = if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent,
+        label = "quickActionBg"
+    )
+    Pressable(onClick = onClick, modifier = modifier.testTag(tag)) {
         Column(
-            modifier = Modifier.padding(vertical = 11.dp, horizontal = 6.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(SmoothCornerShape(14.dp))
+                .background(bg)
+                .padding(vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(5.dp)
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = label,
-                tint = if (active) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
-                modifier = Modifier.size(19.dp)
+                tint = tint,
+                modifier = Modifier.size(20.dp)
             )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = if (active) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                }
-            )
+            Text(text = label, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1)
         }
-    }
-}
-
-@Composable
-private fun TelemetryMiniStat(label: String, value: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.SemiBold
-        )
     }
 }
 

@@ -11,6 +11,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -140,6 +142,8 @@ private enum class GestureHudType {
     VOLUME,
     BRIGHTNESS
 }
+
+private enum class PlayGlyph { Play, Pause, Buffer }
 
 internal data class PlayerStageBounds(
     val isLandscapeSplit: Boolean,
@@ -1397,17 +1401,40 @@ private fun PlayerControlsOverlay(
             IconButton(
                 onClick = onTogglePlayPause,
                 modifier = Modifier
-                    .size(62.dp)
+                    .size(66.dp)
                     .clip(CircleShape)
-                    .background(StageInkText)
+                    .glassSurface(CircleShape, tint = StageOverlayGlass, rim = false)
                     .testTag("play_pause_button")
             ) {
-                Icon(
-                    imageVector = if (uiState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                    contentDescription = stringResource(R.string.cd_play_pause),
-                    tint = Ink,
-                    modifier = Modifier.size(32.dp)
-                )
+                Crossfade(
+                    targetState = when {
+                        uiState.isBuffering || uiState.isResolving -> PlayGlyph.Buffer
+                        uiState.isPlaying -> PlayGlyph.Pause
+                        else -> PlayGlyph.Play
+                    },
+                    animationSpec = tween(160),
+                    label = "playPauseGlyph"
+                ) { glyph ->
+                    when (glyph) {
+                        PlayGlyph.Buffer -> CircularProgressIndicator(
+                            color = StageInkText,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(26.dp)
+                        )
+                        PlayGlyph.Pause -> Icon(
+                            imageVector = Icons.Filled.Pause,
+                            contentDescription = stringResource(R.string.cd_play_pause),
+                            tint = StageInkText,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        PlayGlyph.Play -> Icon(
+                            imageVector = Icons.Filled.PlayArrow,
+                            contentDescription = stringResource(R.string.cd_play_pause),
+                            tint = StageInkText,
+                            modifier = Modifier.size(32.dp)
+                        )
+                    }
+                }
             }
 
             IconButton(
