@@ -15,13 +15,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.BitCyan
+import com.example.ui.theme.Accent
 import com.example.ui.theme.Ink
 import com.example.ui.theme.InkSurfaceVariant
 
@@ -37,7 +36,7 @@ fun PrimaryButton(
         onClick = { if (!busy) onClick() },
         modifier = modifier
             .clip(RoundedCornerShape(percent = 50))
-            .background(Brush.horizontalGradient(listOf(MaterialTheme.colorScheme.primary, BitCyan)))
+            .background(MaterialTheme.colorScheme.primary)
     ) {
         Box(
             modifier = Modifier.padding(horizontal = 30.dp, vertical = 15.dp),
@@ -54,7 +53,7 @@ fun GlassButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = BitCyan.copy(alpha = 0.30f),
+    tint: Color = Accent.copy(alpha = 0.16f),
     busy: Boolean = false
 ) {
     Pressable(
@@ -154,13 +153,17 @@ fun SectionHeader(
             modifier = Modifier.weight(1f, fill = false)
         )
         if (action != null) {
-            val label: @Composable () -> Unit = {
-                Text(text = action, color = BitCyan, style = MaterialTheme.typography.labelLarge)
-            }
             if (onAction != null) {
-                Pressable(onClick = onAction) { label() }
+                Pressable(onClick = onAction) {
+                    Text(text = action, color = Accent, style = MaterialTheme.typography.labelLarge)
+                }
             } else {
-                label()
+                // No click, so do not paint it like a link; keep it as quiet metadata.
+                Text(
+                    text = action,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium
+                )
             }
         }
     }

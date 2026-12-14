@@ -11,10 +11,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 // Dark-first: the Ink scheme is the app's native look. The light scheme is a
-// calm counterpart of the same language (quiet paper surfaces, ink text, the
-// same single accent), not a separate design.
-
-/** Minimum corner is a squircle; the scale steps 8/12/18/26/34 like the shell. */
+// calm counterpart of the same language. No secondary hues: secondary and
+// tertiary resolve to greys so nothing competes with the single accent.
 val FlowSyncShapes = Shapes(
     extraSmall = SmoothCornerShape(8.dp),
     small = SmoothCornerShape(12.dp),
@@ -24,15 +22,15 @@ val FlowSyncShapes = Shapes(
 )
 
 private val FlowSyncInkColorScheme = darkColorScheme(
-    primary = BitBlue,
+    primary = Accent,
     onPrimary = Ink,
-    primaryContainer = BitBlueDim,
+    primaryContainer = AccentDim,
     onPrimaryContainer = CloudWhite,
-    secondary = BitCyan,
+    secondary = CloudMuted,
     onSecondary = Ink,
-    secondaryContainer = Color(0xFF103A42),
+    secondaryContainer = InkSurfaceVariant,
     onSecondaryContainer = CloudWhite,
-    tertiary = BitViolet,
+    tertiary = CloudMuted,
     onTertiary = Ink,
     background = Ink,
     onBackground = CloudWhite,
@@ -47,18 +45,20 @@ private val FlowSyncInkColorScheme = darkColorScheme(
     surfaceContainerHighest = Color(0xFF272C38),
     outline = InkOutline,
     outlineVariant = Color(0xFF21242E),
-    error = BitMagenta,
+    error = Negative,
     onError = Ink
 )
 
 private val FlowSyncDayColorScheme = lightColorScheme(
-    primary = BitBlueDeep,
+    primary = AccentDeep,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFDCE6FF),
-    onPrimaryContainer = Color(0xFF0E1B3A),
-    secondary = Color(0xFF0E7490),
+    primaryContainer = Color(0xFFDCE4FA),
+    onPrimaryContainer = Color(0xFF111C33),
+    secondary = DayTextMuted,
     onSecondary = Color.White,
-    tertiary = Color(0xFF6D46D6),
+    secondaryContainer = DaySurfaceVariant,
+    onSecondaryContainer = DayText,
+    tertiary = DayTextMuted,
     onTertiary = Color.White,
     background = DayCanvas,
     onBackground = DayText,
@@ -73,7 +73,7 @@ private val FlowSyncDayColorScheme = lightColorScheme(
     surfaceContainerHighest = Color(0xFFD8DCE4),
     outline = DayOutline,
     outlineVariant = Color(0xFFE7E9EF),
-    error = Color(0xFFC0392B),
+    error = Negative,
     onError = Color.White
 )
 

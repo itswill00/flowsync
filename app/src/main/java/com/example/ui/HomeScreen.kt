@@ -152,11 +152,6 @@ fun HomeScreen(
             // 4. Curated Cinema & High-Motion Showcase Carousel
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        text = "SHOWCASE REEL",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -225,11 +220,6 @@ fun HomeScreen(
             // 5. Recent Library (Single Grouped Architectural Sheet)
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        text = "HISTORY",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                     SectionHeader(
                         title = stringResource(R.string.section_recent_streams),
                         action = if (uiState.recentStreams.isNotEmpty()) {
@@ -243,7 +233,8 @@ fun HomeScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .glassSurface(SmoothCornerShape(20.dp))
+                                .clip(SmoothCornerShape(20.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainer)
                         ) {
                             Column(
                                 modifier = Modifier
@@ -282,7 +273,8 @@ fun HomeScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .glassSurface(SmoothCornerShape(20.dp))
+                                .clip(SmoothCornerShape(20.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainer)
                         ) {
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 uiState.recentStreams.forEachIndexed { index, recent ->
@@ -528,7 +520,8 @@ private fun StreamLauncherDock(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .glassSurface(SmoothCornerShape(24.dp))
+            .clip(SmoothCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainer)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -646,7 +639,8 @@ private fun StreamLauncherDock(
                     modifier = Modifier
                         .weight(0.9f)
                         .height(50.dp)
-                        .glassSurface(SmoothCornerShape(14.dp))
+                        .clip(SmoothCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .testTag("pick_local_video_button")
                 ) {
                     Row(
@@ -673,7 +667,8 @@ private fun StreamLauncherDock(
                     onClick = onPickLocalPlaylist,
                     modifier = Modifier
                         .size(50.dp)
-                        .glassSurface(SmoothCornerShape(14.dp))
+                        .clip(SmoothCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .testTag("pick_local_playlist_button")
                 ) {
                     Box(
@@ -726,7 +721,8 @@ private fun EditorialStreamCard(
         onClick = onClick,
         modifier = Modifier
             .width(252.dp)
-            .glassSurface(SmoothCornerShape(20.dp))
+            .clip(SmoothCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .testTag("curated_stream_${stream.id}")
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {

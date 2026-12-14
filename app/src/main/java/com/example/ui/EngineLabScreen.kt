@@ -59,7 +59,7 @@ import com.example.ui.components.Pressable
 import com.example.ui.components.PrimaryButton
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.glassSurface
-import com.example.ui.theme.BitCyan
+import com.example.ui.theme.Accent
 import com.example.ui.theme.SmoothCornerShape
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -105,7 +105,7 @@ fun EngineLabScreen(
                             modifier = Modifier
                                 .size(9.dp)
                                 .clip(CircleShape)
-                                .background(BitCyan)
+                                .background(Accent)
                         )
                         Text(
                             text = "Optical Flow Studio",
@@ -209,7 +209,7 @@ fun EngineLabScreen(
                             Text(
                                 text = "${config.cpuThreads} / ${capabilities.cpuCores} CORES",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = BitCyan
+                                color = Accent
                             )
                         }
                         Slider(
@@ -307,7 +307,7 @@ fun EngineLabScreen(
                             Text(
                                 text = "$smoothnessPct% · $smoothnessHint",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = BitCyan
+                                color = Accent
                             )
                         }
                         Text(
@@ -413,7 +413,7 @@ fun EngineLabScreen(
                                 Text(
                                     text = "${(config.sceneChangeThreshold * 100).roundToInt()}% SAD",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = BitCyan
+                                    color = Accent
                                 )
                             }
                             Slider(
@@ -534,7 +534,7 @@ private fun GpuBenchmarkCard(
                         Text(
                             text = "${(progress * 100f).roundToInt()}%",
                             style = MaterialTheme.typography.labelMedium,
-                            color = BitCyan
+                            color = Accent
                         )
                     }
                     LinearProgressIndicator(
@@ -572,7 +572,7 @@ private fun GpuBenchmarkCard(
                             Text(
                                 text = "${summary.displayHz.roundToInt()} HZ TARGET",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = BitCyan
+                                color = Accent
                             )
                         }
 
@@ -623,7 +623,7 @@ private fun GpuBenchmarkCard(
                                     )
                                     Surface(
                                         color = if (res.sustainsDisplayHz) {
-                                            BitCyan.copy(alpha = 0.16f)
+                                            Accent.copy(alpha = 0.16f)
                                         } else if (res.sustains60Fps) {
                                             MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
                                         } else {
@@ -639,7 +639,7 @@ private fun GpuBenchmarkCard(
                                             },
                                             style = MaterialTheme.typography.labelSmall,
                                             color = if (res.sustainsDisplayHz) {
-                                                BitCyan
+                                                Accent
                                             } else if (res.sustains60Fps) {
                                                 MaterialTheme.colorScheme.primary
                                             } else {
@@ -700,7 +700,7 @@ private fun HardwareSpecCard(capabilities: GpuCapabilities) {
     LabGroup(
         title = "Detected Hardware",
         subtitle = capabilities.glRenderer,
-        frosted = true
+        frosted = false
     ) {
         Row(
             modifier = Modifier
@@ -979,7 +979,7 @@ private fun LabToggleRow(
 
 @Composable
 private fun cleanSliderColors() = SliderDefaults.colors(
-    thumbColor = BitCyan,
-    activeTrackColor = BitCyan,
+    thumbColor = Accent,
+    activeTrackColor = Accent,
     inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh
 )

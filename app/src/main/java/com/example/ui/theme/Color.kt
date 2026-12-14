@@ -2,20 +2,19 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// FlowSync Ink palette.
+// FlowSync palette: Ink surfaces, Cloud text, and a single calm accent.
 //
-// Dark-first, the way the rest of the product family reads: one near-black
-// canvas, quiet surfaces a step above it, and a single cool accent family
-// instead of the four loud hues the app used to carry. Keeping the accent
-// space small is what lets the video and the glass surfaces stay the focus.
+// Deliberately not neon. One soft blue carries every primary action, active
+// state and focus ring; status colors are muted so they read as information
+// rather than decoration. Clarity over color.
 
-/** Accents. One cool family; [BitBlue] leads, the rest are sparing highlights. */
-val BitBlue = Color(0xFF5B8CFF)
-val BitCyan = Color(0xFF22D3EE)
-val BitViolet = Color(0xFFA78BFA)
-val BitMagenta = Color(0xFFFF4D8D)
-val BitBlueDim = Color(0xFF22315E)
-val BitGreen = Color(0xFF34D399)
+/** The one accent. */
+val Accent = Color(0xFF8AA4F0)
+val AccentDim = Color(0xFF27314A)
+
+/** Muted status tones, used sparingly (a dot, an error line). */
+val Positive = Color(0xFF7FB894)
+val Negative = Color(0xFFD98B8B)
 
 /** Surfaces, dark-first. */
 val Ink = Color(0xFF0B0D12)
@@ -39,8 +38,8 @@ val StageOverlayGlass = Color(0xC4121418)
 val StageOverlayPill = Color(0xCC181A1F)
 val StageInkText = CloudWhite
 val StageMutedText = Color(0xFFB7B6B0)
-val StageAccent = BitCyan
-val StageGood = BitGreen
+val StageAccent = Accent
+val StageGood = Positive
 
 /** The light counterpart of the palette, for the explicit light theme. */
 val DayCanvas = Color(0xFFF4F5F8)
@@ -49,4 +48,4 @@ val DaySurfaceVariant = Color(0xFFE9EBF0)
 val DayOutline = Color(0xFFD8DCE4)
 val DayText = Color(0xFF14161C)
 val DayTextMuted = Color(0xFF5A6172)
-val BitBlueDeep = Color(0xFF3B6FE0)
+val AccentDeep = Color(0xFF4C67B8)
