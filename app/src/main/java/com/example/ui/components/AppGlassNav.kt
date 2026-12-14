@@ -1,15 +1,23 @@
 package com.example.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -37,8 +46,6 @@ import com.example.ui.glass.effects.vibrancy
 import com.example.ui.glass.highlight.Highlight
 import com.example.ui.glass.isRenderEffectSupported
 import com.example.ui.glass.shadow.Shadow
-import com.example.ui.theme.Accent
-import com.example.ui.theme.CloudMuted
 
 /** Remembers the app-content backdrop that glass surfaces sample behind them. */
 @Composable
@@ -48,7 +55,7 @@ fun rememberAppBackdrop(): LayerBackdrop = rememberLayerBackdrop()
 fun Modifier.appBackdrop(backdrop: LayerBackdrop): Modifier =
     if (isRenderEffectSupported()) layerBackdrop(backdrop) else this
 
-private val GlassSolidFallback = Color(0xF212141A)
+private val GlassIndicator = Color.White.copy(alpha = 0.16f)
 
 /**
  * The nav pill is a touch more transparent than the flat surfaces, so the
@@ -71,8 +78,9 @@ data class GlassNavItem(
  * blurred, refracted sample of the page behind it, with a glass rim and a soft
  * shadow. Without one it falls back to a solid translucent surface.
  *
- * Each item is a fixed icon-over-label stack, so the bar never reflows when the
- * selection changes; the active item is simply tinted with the accent.
+ * The selected item expands its label out of the icon, exactly like the reference
+ * design: unselected items are a touch smaller, the selected one grows and shows
+ * its name, all on a spring so switching tabs feels physical.
  */
 @Composable
 fun AppGlassNav(
@@ -113,7 +121,7 @@ fun AppGlassNav(
                 drawRect(color = GlassNavTint, size = size)
                 drawRect(
                     brush = Brush.verticalGradient(
-                        0f to Color.White.copy(alpha = 0.10f),
+                        0f to Color.White.copy(alpha = 0.12f),
                         0.5f to Color.Transparent
                     ),
                     size = size
@@ -121,16 +129,32 @@ fun AppGlassNav(
             }
         )
     } else {
+        // No backdrop sample (player, or pre-Android 12): a frosted glass look with
+        // a tint, sheen and rim, so the bar still reads as glass rather than flat.
         Modifier
             .clip(shape)
-            .background(GlassSolidFallback)
+            .background(Color(0xCC12141A))
+            .background(
+                Brush.verticalGradient(
+                    0f to Color.White.copy(alpha = 0.10f),
+                    0.5f to Color.Transparent
+                )
+            )
+            .border(
+                1.dp,
+                Brush.verticalGradient(
+                    0f to Color.White.copy(alpha = 0.16f),
+                    1f to Color.White.copy(alpha = 0.02f)
+                ),
+                shape
+            )
     }
 
     Box(modifier = modifier.then(glassModifier)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(64.dp)
+                .height(66.dp)
                 .padding(horizontal = 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
@@ -157,12 +181,16 @@ private fun GlassNavItemView(
 ) {
     val haptics = rememberHaptics()
     val color by animateColorAsState(
-        targetValue = if (selected) Accent else CloudMuted,
+        targetValue = if (selected) Color.White else Color.White.copy(alpha = 0.62f),
         label = "glassNavColor"
     )
     val bg by animateColorAsState(
-        targetValue = if (selected) Accent.copy(alpha = 0.14f) else Color.Transparent,
+        targetValue = if (selected) GlassIndicator else Color.Transparent,
         label = "glassNavBg"
+    )
+    val scale by animateFloatAsState(
+        targetValue = if (selected) 1f else 0.94f,
+        label = "glassNavScale"
     )
 
     Pressable(
@@ -172,13 +200,13 @@ private fun GlassNavItemView(
         },
         modifier = Modifier.testTag(tag)
     ) {
-        Column(
+        Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
+                .scale(scale)
+                .clip(RoundedCornerShape(percent = 50))
                 .background(bg)
-                .padding(horizontal = 16.dp, vertical = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(3.dp)
+                .padding(horizontal = if (selected) 15.dp else 13.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 imageVector = icon,
@@ -186,13 +214,22 @@ private fun GlassNavItemView(
                 tint = color,
                 modifier = Modifier.size(22.dp)
             )
-            Text(
-                text = label,
-                color = color,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                maxLines = 1
-            )
+            AnimatedVisibility(
+                visible = selected,
+                enter = expandHorizontally(expandFrom = Alignment.Start) + fadeIn(),
+                exit = shrinkHorizontally(shrinkTowards = Alignment.Start) + fadeOut()
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = label,
+                        color = color,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
+                    )
+                }
+            }
         }
     }
 }

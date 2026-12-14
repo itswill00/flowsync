@@ -131,10 +131,12 @@ fun FlowSyncApp(
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val showChrome = !uiState.isFullscreen && !uiState.isInPictureInPicture
-        // The player is a full-bleed surface with its own transport bar; a floating
-        // nav on top would cover the seek row, so it is hidden there, the same way
-        // a player route hides the shell nav.
-        val showNav = showChrome && uiState.activeTab != AppTab.PLAYER
+        // The nav stays available on every tab, including the player, so the shell
+        // never traps the user; it is hidden only in fullscreen and PiP.
+        val showNav = showChrome
+        // Never wrap the live video surface in a graphics layer, so the player nav
+        // uses the solid fallback instead of sampling a backdrop.
+        val sampleBackdrop = showNav && uiState.activeTab != AppTab.PLAYER
 
         val navItems = NAV_ITEMS.map { item ->
             GlassNavItem(
@@ -166,7 +168,7 @@ fun FlowSyncApp(
                         // The page background is painted after the backdrop recorder so
                         // the glass samples it; otherwise the layer is transparent and
                         // the pill only tints the sharp text behind it.
-                        .then(if (showNav) Modifier.appBackdrop(navBackdrop) else Modifier)
+                        .then(if (sampleBackdrop) Modifier.appBackdrop(navBackdrop) else Modifier)
                         .background(MaterialTheme.colorScheme.background)
                 ) {
                     // Stable keyed slot guarantees PlayerScreen & GLSurfaceView resize seamlessly without disposal
@@ -239,7 +241,7 @@ fun FlowSyncApp(
                         items = navItems,
                         activeIndex = activeIndex,
                         onSelect = { onSelectTab(NAV_ITEMS[it].tab) },
-                        backdrop = navBackdrop,
+                        backdrop = if (sampleBackdrop) navBackdrop else null,
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .navigationBarsPadding()
