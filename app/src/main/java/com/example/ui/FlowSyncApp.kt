@@ -2,6 +2,16 @@ package com.example.ui
 
 import android.view.Surface
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -171,14 +181,30 @@ fun FlowSyncApp(
                         .then(if (sampleBackdrop) Modifier.appBackdrop(navBackdrop) else Modifier)
                         .background(MaterialTheme.colorScheme.background)
                 ) {
-                    // Stable keyed slot guarantees PlayerScreen & GLSurfaceView resize seamlessly without disposal
-                    key("flowsync_primary_content_slot") {
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                        ) {
-                            ActiveTabContent(
+                    // One stable content slot: the keyed subtree survives fullscreen and
+                    // orientation changes without recreating GLSurfaceView, while a tab
+                    // change plays a short slide-and-fade over it.
+                    AnimatedContent(
+                        targetState = uiState.activeTab,
+                        transitionSpec = {
+                            val forward = targetState.ordinal > initialState.ordinal
+                            val enter = slideInHorizontally(animationSpec = tween(300)) { w ->
+                                if (forward) w / 8 else -w / 8
+                            } + fadeIn(animationSpec = tween(260))
+                            val exit = slideOutHorizontally(animationSpec = tween(300)) { w ->
+                                if (forward) -w / 8 else w / 8
+                            } + fadeOut(animationSpec = tween(200))
+                            enter togetherWith exit
+                        },
+                        label = "tab",
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    ) { tab ->
+                        key("flowsync_primary_content_slot") {
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                ActiveTabContent(
+                                    tab = tab,
                                 uiState = uiState,
                                 displayRefreshRates = displayRefreshRates,
                                 maxDisplayHz = maxDisplayHz,
@@ -233,6 +259,7 @@ fun FlowSyncApp(
                                 }
                             )
                         }
+                        }
                     }
                 }
             }
@@ -241,16 +268,22 @@ fun FlowSyncApp(
         // The nav lives outside the Scaffold, as a direct sibling of the page
         // content, so it is drawn above everything on every tab (including the
         // player's video surface) and can never be clipped by the content area.
-        if (showNav) {
+        // It slides away in fullscreen instead of popping out.
+        AnimatedVisibility(
+            visible = showNav,
+            enter = slideInVertically(animationSpec = tween(260)) { it } + fadeIn(tween(200)),
+            exit = slideOutVertically(animationSpec = tween(200)) { it } + fadeOut(tween(150)),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(horizontal = 20.dp, vertical = 14.dp)
+        ) {
             AppGlassNav(
                 items = navItems,
                 activeIndex = activeIndex,
                 onSelect = { onSelectTab(NAV_ITEMS[it].tab) },
                 backdrop = if (sampleBackdrop) navBackdrop else null,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 14.dp)
+                modifier = Modifier.fillMaxWidth()
             )
         }
 
@@ -269,6 +302,7 @@ fun FlowSyncApp(
 
 @Composable
 private fun ActiveTabContent(
+    tab: AppTab,
     uiState: FlowSyncUiState,
     displayRefreshRates: List<Float>,
     maxDisplayHz: Float,
@@ -319,7 +353,7 @@ private fun ActiveTabContent(
     onUpdateSvpConfig: ((SvpConfig) -> SvpConfig) -> Unit,
     onOpenYouTubeVerify: () -> Unit
 ) {
-    when (uiState.activeTab) {
+    when (tab) {
         AppTab.HOME -> HomeScreen(
             uiState = uiState,
             onUrlChange = onUrlChange,
