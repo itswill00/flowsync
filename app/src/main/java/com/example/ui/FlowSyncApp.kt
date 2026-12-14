@@ -235,20 +235,23 @@ fun FlowSyncApp(
                         }
                     }
                 }
-
-                if (showNav) {
-                    AppGlassNav(
-                        items = navItems,
-                        activeIndex = activeIndex,
-                        onSelect = { onSelectTab(NAV_ITEMS[it].tab) },
-                        backdrop = if (sampleBackdrop) navBackdrop else null,
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .navigationBarsPadding()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                    )
-                }
             }
+        }
+
+        // The nav lives outside the Scaffold, as a direct sibling of the page
+        // content, so it is drawn above everything on every tab (including the
+        // player's video surface) and can never be clipped by the content area.
+        if (showNav) {
+            AppGlassNav(
+                items = navItems,
+                activeIndex = activeIndex,
+                onSelect = { onSelectTab(NAV_ITEMS[it].tab) },
+                backdrop = if (sampleBackdrop) navBackdrop else null,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 14.dp)
+            )
         }
 
         if (uiState.showYouTubeVerifyDialog) {
