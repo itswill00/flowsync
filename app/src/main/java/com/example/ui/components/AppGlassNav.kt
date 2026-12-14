@@ -92,11 +92,11 @@ fun AppGlassNav(
 ) {
     val shape = remember { RoundedCornerShape(percent = 50) }
     val density = LocalDensity.current
-    // Process the sampled page at half resolution: a quarter of the pixels, the
-    // upscale hidden by the blur. Pixel-sized effect params scale with it so the
-    // on-screen blur stays the same.
-    val backdropScale = 0.5f
-    val blurPx = with(density) { 28.dp.toPx() } * backdropScale
+    // Process the sampled page at a lower resolution: fewer pixels through the
+    // effect chain, and the blur hides the upscale. Pixel-sized effect params
+    // scale with it so the on-screen blur stays the same.
+    val backdropScale = 0.4f
+    val blurPx = with(density) { 22.dp.toPx() } * backdropScale
     val lensHeightPx = with(density) { 12.dp.toPx() } * backdropScale
     val lensAmountPx = with(density) { 4.dp.toPx() } * backdropScale
 
@@ -107,11 +107,13 @@ fun AppGlassNav(
             effects = {
                 vibrancy()
                 blur(blurPx)
+                // Keep the refraction bend but skip the dispersion pass: the
+                // chromatic split is the costly shader and barely visible here.
                 lens(
                     refractionHeight = lensHeightPx,
                     refractionAmount = lensAmountPx,
-                    depthEffect = true,
-                    chromaticAberration = true
+                    depthEffect = false,
+                    chromaticAberration = false
                 )
             },
             highlight = { Highlight.Default },
