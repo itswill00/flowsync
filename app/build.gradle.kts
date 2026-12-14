@@ -9,9 +9,9 @@ plugins {
 // date-stamped test build). Values are computed at configuration time, so the
 // configuration cache keeps them stable within a build.
 val flowsyncVersionName: String =
-  (findProperty("flowsyncVersionName") as String?) ?: "2.5"
+  (findProperty("flowsyncVersionName") as String?) ?: "2.8"
 val flowsyncVersionCode: Int =
-  (findProperty("flowsyncVersionCode") as String?)?.toInt() ?: 7
+  (findProperty("flowsyncVersionCode") as String?)?.toInt() ?: 10
 
 android {
   namespace = "com.example"
@@ -74,6 +74,18 @@ android {
     includeInApk = false
     includeInBundle = true
   }
+}
+
+// Give each build a distinct file name (FlowSync-<version>-debug.apk) so
+// downloaded test builds never collide in the browser's download folder.
+val copyDebugApkForDownload by tasks.registering(Copy::class) {
+  from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
+  into(layout.buildDirectory.dir("dist"))
+  rename(".*", "FlowSync-$flowsyncVersionName-debug.apk")
+}
+
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+  finalizedBy(copyDebugApkForDownload)
 }
 
 dependencies {
