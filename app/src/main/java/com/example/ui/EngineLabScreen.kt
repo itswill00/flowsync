@@ -101,12 +101,6 @@ fun EngineLabScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(9.dp)
-                                .clip(CircleShape)
-                                .background(Accent)
-                        )
                         Text(
                             text = "Engine",
                             style = MaterialTheme.typography.headlineMedium,
@@ -677,6 +671,7 @@ private fun GpuBenchmarkCard(
                     busy = isRunning,
                     modifier = Modifier
                         .weight(1f)
+                        .height(48.dp)
                         .testTag("run_gpu_benchmark_button")
                 )
 
@@ -686,6 +681,7 @@ private fun GpuBenchmarkCard(
                         onClick = onApplyRecommendation,
                         modifier = Modifier
                             .weight(1f)
+                            .height(48.dp)
                             .testTag("apply_benchmark_preset_button")
                     )
                 }

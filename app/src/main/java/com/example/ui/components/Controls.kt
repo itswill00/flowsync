@@ -32,8 +32,12 @@ fun PrimaryButton(
     modifier: Modifier = Modifier,
     busy: Boolean = false
 ) {
+    val haptics = rememberHaptics()
     Pressable(
-        onClick = { if (!busy) onClick() },
+        onClick = {
+            haptics.play(Haptic.Light)
+            if (!busy) onClick()
+        },
         modifier = modifier
             .clip(RoundedCornerShape(percent = 50))
             .background(MaterialTheme.colorScheme.primary)
@@ -56,8 +60,12 @@ fun GlassButton(
     tint: Color = Accent.copy(alpha = 0.16f),
     busy: Boolean = false
 ) {
+    val haptics = rememberHaptics()
     Pressable(
-        onClick = { if (!busy) onClick() },
+        onClick = {
+            haptics.play(Haptic.Light)
+            if (!busy) onClick()
+        },
         modifier = modifier.glassSurface(RoundedCornerShape(percent = 50), tint = tint)
     ) {
         Box(
@@ -76,8 +84,12 @@ fun GhostButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptics = rememberHaptics()
     Pressable(
-        onClick = onClick,
+        onClick = {
+            haptics.play(Haptic.Light)
+            onClick()
+        },
         modifier = modifier
             .clip(RoundedCornerShape(percent = 50))
             .background(InkSurfaceVariant)
@@ -104,7 +116,8 @@ private fun ButtonLabel(text: String, color: Color, busy: Boolean) {
             text = text,
             color = color,
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            maxLines = 1
         )
     }
 }
