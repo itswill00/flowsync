@@ -9,9 +9,9 @@ plugins {
 // date-stamped test build). Values are computed at configuration time, so the
 // configuration cache keeps them stable within a build.
 val flowsyncVersionName: String =
-  (findProperty("flowsyncVersionName") as String?) ?: "2.8"
+  (findProperty("flowsyncVersionName") as String?) ?: "2.9"
 val flowsyncVersionCode: Int =
-  (findProperty("flowsyncVersionCode") as String?)?.toInt() ?: 10
+  (findProperty("flowsyncVersionCode") as String?)?.toInt() ?: 11
 
 android {
   namespace = "com.example"
