@@ -60,67 +60,91 @@ class YouTubeStreamResolver(
         val CURATED_TEST_STREAMS = listOf(
             CuratedTestStream(
                 id = "tears_of_steel",
-                title = "Tears of Steel (Open Sci-Fi)",
-                subtitle = "24 fps cinematic action & VFX — ideal for 60/120 FPS motion test",
+                title = "Tears of Steel",
+                subtitle = "Sci-fi VFX short · HLS",
                 url = "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
-                sourceFpsBadge = "24 FPS",
-                resolutionBadge = "750p HLS",
-                sourceType = StreamSourceType.HLS
+                sourceFpsBadge = "24 fps",
+                resolutionBadge = "HLS",
+                sourceType = StreamSourceType.HLS,
+                thumbnailUrl = "https://i.ytimg.com/vi/R6MlUcmOul8/hqdefault.jpg"
             ),
             CuratedTestStream(
                 id = "big_buck_bunny",
-                title = "Big Buck Bunny (Blender)",
-                subtitle = "Crisp 3D animation panning shots — test Anime/Adaptive masking",
+                title = "Big Buck Bunny",
+                subtitle = "Blender 3D animation · HLS",
                 url = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
-                sourceFpsBadge = "30 FPS",
-                resolutionBadge = "1080p HLS",
-                sourceType = StreamSourceType.HLS
+                sourceFpsBadge = "30 fps",
+                resolutionBadge = "HLS",
+                sourceType = StreamSourceType.HLS,
+                thumbnailUrl = "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"
             ),
             CuratedTestStream(
                 id = "sintel_open",
-                title = "Sintel (Open Movie)",
-                subtitle = "24 fps sword choreography & multi-language subtitles for optical flow stress",
+                title = "Sintel",
+                subtitle = "Blender fantasy short · DASH",
                 url = "https://storage.googleapis.com/shaka-demo-assets/sintel/dash.mpd",
-                sourceFpsBadge = "24 FPS",
-                resolutionBadge = "1080p DASH",
-                sourceType = StreamSourceType.DASH
+                sourceFpsBadge = "24 fps",
+                resolutionBadge = "DASH",
+                sourceType = StreamSourceType.DASH,
+                thumbnailUrl = "https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg"
             ),
             CuratedTestStream(
-                id = "hls_bipbop",
-                title = "Adaptive HLS Showcase",
-                subtitle = "Multi-bitrate HLS .m3u8 stream for live network playback test",
-                url = "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
-                sourceFpsBadge = "30 FPS",
-                resolutionBadge = "HLS",
-                sourceType = StreamSourceType.HLS
+                id = "cosmos_laundromat",
+                title = "Cosmos Laundromat",
+                subtitle = "Blender open movie · YouTube",
+                url = "https://youtu.be/Y-rmzh0PI3c",
+                sourceFpsBadge = "YouTube",
+                resolutionBadge = "Short film",
+                sourceType = StreamSourceType.YOUTUBE,
+                thumbnailUrl = "https://i.ytimg.com/vi/Y-rmzh0PI3c/hqdefault.jpg"
+            ),
+            CuratedTestStream(
+                id = "spring_open",
+                title = "Spring",
+                subtitle = "Blender nature short · YouTube",
+                url = "https://youtu.be/WhWc3b3KhnY",
+                sourceFpsBadge = "YouTube",
+                resolutionBadge = "Short film",
+                sourceType = StreamSourceType.YOUTUBE,
+                thumbnailUrl = "https://i.ytimg.com/vi/WhWc3b3KhnY/hqdefault.jpg"
+            ),
+            CuratedTestStream(
+                id = "elephants_dream",
+                title = "Elephants Dream",
+                subtitle = "First Blender open movie · YouTube",
+                url = "https://youtu.be/TLkA0RELQ1g",
+                sourceFpsBadge = "YouTube",
+                resolutionBadge = "Short film",
+                sourceType = StreamSourceType.YOUTUBE,
+                thumbnailUrl = "https://i.ytimg.com/vi/TLkA0RELQ1g/hqdefault.jpg"
             ),
             CuratedTestStream(
                 id = "yt_newjeans_omg",
-                title = "NewJeans 'OMG' Official MV (Perf. ver.1)",
-                subtitle = "HYBE LABELS • Fast dance choreography motion interpolation test",
+                title = "NewJeans 'OMG' (Performance)",
+                subtitle = "Dance choreography · YouTube",
                 url = "https://youtu.be/sVTy_wmn5SU?si=nAahWJ3_MIh7Ayex",
                 sourceFpsBadge = "YouTube",
-                resolutionBadge = "Perf MV",
+                resolutionBadge = "Music video",
                 sourceType = StreamSourceType.YOUTUBE,
                 thumbnailUrl = "https://i.ytimg.com/vi/sVTy_wmn5SU/hqdefault.jpg"
             ),
             CuratedTestStream(
                 id = "yt_illit_its_me",
-                title = "ILLIT 'It’s Me' Official MV (Perf. ver.)",
-                subtitle = "HYBE LABELS • Smooth camera sweeps & rhythmic choreography test",
+                title = "ILLIT 'It's Me' (Performance)",
+                subtitle = "Camera sweeps · YouTube",
                 url = "https://youtu.be/lOpdrEgmYzY?si=mwSzNpwkyiMLCNgS",
                 sourceFpsBadge = "YouTube",
-                resolutionBadge = "Perf MV",
+                resolutionBadge = "Music video",
                 sourceType = StreamSourceType.YOUTUBE,
                 thumbnailUrl = "https://i.ytimg.com/vi/lOpdrEgmYzY/hqdefault.jpg"
             ),
             CuratedTestStream(
                 id = "yt_babymonster_sheesh",
-                title = "BABYMONSTER - ‘SHEESH’ PERFORMANCE",
-                subtitle = "BABYMONSTER • Rapid cuts & stage lighting optical flow test",
+                title = "BABYMONSTER 'SHEESH' (Performance)",
+                subtitle = "Rapid cuts and stage light · YouTube",
                 url = "https://youtu.be/kOanBE5Wg24?si=AOdXIhXsTyJYCbT9",
                 sourceFpsBadge = "YouTube",
-                resolutionBadge = "Perf Video",
+                resolutionBadge = "Music video",
                 sourceType = StreamSourceType.YOUTUBE,
                 thumbnailUrl = "https://i.ytimg.com/vi/kOanBE5Wg24/hqdefault.jpg"
             )
