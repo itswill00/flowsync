@@ -101,7 +101,7 @@ fun OnlineSubtitleSheetContent(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "ONLINE CAPTIONS",
+                    text = "Online subtitles",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -430,7 +430,7 @@ fun OnlineSubtitleSheetContent(
                 }
             } else if (uiState.onlineMediaMatches.isNotEmpty()) {
                 Text(
-                    text = "SELECT TITLE",
+                    text = "Select a title",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

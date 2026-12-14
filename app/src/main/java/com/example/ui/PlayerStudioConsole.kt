@@ -88,8 +88,8 @@ internal fun PortraitStudioConsole(
 
     LazyColumn(
         modifier = modifier.background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(start = 18.dp, top = 16.dp, end = 18.dp, bottom = 104.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        contentPadding = PaddingValues(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 96.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // Error banner if playback failed mid-stream
         if (!uiState.errorMessage.isNullOrBlank() && uiState.currentMedia != null) {
@@ -142,8 +142,8 @@ internal fun PortraitStudioConsole(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -152,7 +152,7 @@ internal fun PortraitStudioConsole(
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "OPTICAL TELEMETRY",
+                                text = "Playback stats",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -229,9 +229,9 @@ internal fun PortraitStudioConsole(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        TelemetryMiniStat("FLOW", String.format(Locale.US, "%.2f ms", telemetry.flowComputeMs))
-                        TelemetryMiniStat("FRAME", String.format(Locale.US, "%.1f ms", telemetry.frameTimeMs))
-                        TelemetryMiniStat("SYNTH", telemetry.interpolatedFramesTotal.toString())
+                        TelemetryMiniStat("Flow", String.format(Locale.US, "%.2f ms", telemetry.flowComputeMs))
+                        TelemetryMiniStat("Frame", String.format(Locale.US, "%.1f ms", telemetry.frameTimeMs))
+                        TelemetryMiniStat("Synth", telemetry.interpolatedFramesTotal.toString())
                         TelemetryMiniStat(
                             if (uiState.isVerticalVideo) "9:16" else "RES",
                             "${uiState.videoWidth}×${uiState.videoHeight}"
@@ -301,7 +301,7 @@ internal fun PortraitStudioConsole(
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "COMPUTE ACCELERATION",
+                    text = "Compute",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -573,7 +573,7 @@ internal fun QuickSvpTuneSheet(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                text = "LIVE CALIBRATION",
+                text = "Live tuning",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -770,7 +770,7 @@ internal fun QuickSvpTuneSheet(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        text = "IN-SHADER PICTURE GRADE",
+                        text = "Picture",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary
                     )

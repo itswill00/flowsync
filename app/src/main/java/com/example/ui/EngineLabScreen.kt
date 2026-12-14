@@ -90,8 +90,8 @@ fun EngineLabScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 840.dp),
-            contentPadding = PaddingValues(start = 20.dp, top = 18.dp, end = 20.dp, bottom = 104.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            contentPadding = PaddingValues(start = 18.dp, top = 12.dp, end = 18.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Masthead: a quiet title block instead of the old kicker eyebrow, so the
             // screen opens on content rather than chrome.
@@ -108,13 +108,13 @@ fun EngineLabScreen(
                                 .background(Accent)
                         )
                         Text(
-                            text = "Optical Flow Studio",
+                            text = "Engine",
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )
                     }
                     Text(
-                        text = "Precision motion estimation, frame pacing, and cadence tuning across CPU and GPU pipelines.",
+                        text = "Motion interpolation and cadence tuning.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -170,8 +170,8 @@ fun EngineLabScreen(
                     ComputeBackend.entries.forEachIndexed { index, backend ->
                         val selected = config.computeBackend == backend
                         val badgeLabel = when {
-                            backend == ComputeBackend.AUTO_HYBRID -> "SMART"
-                            backend == capabilities.recommendedBackend -> "OPTIMAL"
+                            backend == ComputeBackend.AUTO_HYBRID -> "Smart"
+                            backend == capabilities.recommendedBackend -> "Optimal"
                             else -> null
                         }
                         SelectableOptionRow(
@@ -202,12 +202,12 @@ fun EngineLabScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "CPU Optical Flow Worker Threads",
+                                text = "CPU threads",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "${config.cpuThreads} / ${capabilities.cpuCores} CORES",
+                                text = "${config.cpuThreads} / ${capabilities.cpuCores} cores",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = Accent
                             )
@@ -286,9 +286,9 @@ fun EngineLabScreen(
 
                     val smoothnessPct = (config.motionSmoothness * 100).roundToInt()
                     val smoothnessHint = when {
-                        smoothnessPct <= 15 -> "Native Cadence"
-                        smoothnessPct <= 85 -> "Cinema Weighted"
-                        else -> "Max Fluidity"
+                        smoothnessPct <= 15 -> "Natural"
+                        smoothnessPct <= 85 -> "Cinema"
+                        else -> "Max"
                     }
                     Column(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
@@ -311,7 +311,7 @@ fun EngineLabScreen(
                             )
                         }
                         Text(
-                            text = "Dial down below 100% to preserve natural film cadence and eliminate the Soap Opera Effect.",
+                            text = "Lower to keep a natural film look.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -346,7 +346,7 @@ fun EngineLabScreen(
             // Optical flow precision and masking.
             item {
                 LabGroup(
-                    title = "Optical Precision",
+                    title = "Precision",
                     subtitle = "Vector search grid, artifact masking strength, and scene-cut sensitivity."
                 ) {
                     Column(
@@ -411,7 +411,7 @@ fun EngineLabScreen(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "${(config.sceneChangeThreshold * 100).roundToInt()}% SAD",
+                                    text = "${(config.sceneChangeThreshold * 100).roundToInt()}%",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = Accent
                                 )
@@ -431,7 +431,7 @@ fun EngineLabScreen(
             // Diagnostic overlays.
             item {
                 LabGroup(
-                    title = "Inspection Overlays",
+                    title = "Overlays",
                     subtitle = "Debug and comparison overlays drawn over the live video."
                 ) {
                     LabToggleRow(
@@ -570,7 +570,7 @@ private fun GpuBenchmarkCard(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "${summary.displayHz.roundToInt()} HZ TARGET",
+                                text = "${summary.displayHz.roundToInt()} Hz target",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Accent
                             )
@@ -698,7 +698,7 @@ private fun GpuBenchmarkCard(
 private fun HardwareSpecCard(capabilities: GpuCapabilities) {
     // Frosted glass for the machine identity card; the group header renders above it.
     LabGroup(
-        title = "Detected Hardware",
+        title = "Hardware",
         subtitle = capabilities.glRenderer,
         frosted = false
     ) {
@@ -708,7 +708,7 @@ private fun HardwareSpecCard(capabilities: GpuCapabilities) {
                 .height(IntrinsicSize.Min)
         ) {
             HardwareSpecCell(
-                label = "CORES",
+                label = "Cores",
                 value = "${capabilities.cpuCores}×",
                 modifier = Modifier.weight(1f)
             )
@@ -717,7 +717,7 @@ private fun HardwareSpecCard(capabilities: GpuCapabilities) {
                 modifier = Modifier.fillMaxHeight()
             )
             HardwareSpecCell(
-                label = "PANEL",
+                label = "Panel",
                 value = "${capabilities.maxDisplayHz.toInt()} Hz",
                 modifier = Modifier.weight(1f)
             )
@@ -726,7 +726,7 @@ private fun HardwareSpecCard(capabilities: GpuCapabilities) {
                 modifier = Modifier.fillMaxHeight()
             )
             HardwareSpecCell(
-                label = "PIPELINE",
+                label = "Pipeline",
                 value = when {
                     capabilities.supportsFp16Flow -> "GLES3 FP16"
                     capabilities.supportsGles3 -> "GLES 3.0"
@@ -788,7 +788,7 @@ private fun LabGroup(
     frosted: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             SectionHeader(title = title)
             Text(

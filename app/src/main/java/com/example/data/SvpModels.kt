@@ -73,7 +73,7 @@ enum class SvpProfile(
 ) {
     CINEMA_FILM(
         label = "Cinema Film",
-        badge = "FILM • 75% + SHUTTER",
+        badge = "Film",
         description = "Softens the Soap Opera Effect with 75% cadence smoothing and 180° directional film shutter blur for 24fps movies.",
         defaultMasking = ArtifactMasking.STRONG,
         defaultGrid = MotionVectorGrid.BALANCED_12PX,
@@ -82,7 +82,7 @@ enum class SvpProfile(
     ),
     SMOOTH_SPORTS(
         label = "Smooth Sports",
-        badge = "SPORT • 100% CRISP",
+        badge = "Sport",
         description = "Maximum 100% motion fluidity with crisp unblurred frames. Ideal for sports, fast pans, gaming, and live dance.",
         defaultMasking = ArtifactMasking.WEAK,
         defaultGrid = MotionVectorGrid.FINE_8PX,
@@ -91,7 +91,7 @@ enum class SvpProfile(
     ),
     ADAPTIVE_2M(
         label = "Adaptive (SVP 2m)",
-        badge = "2m • 90% BALANCED",
+        badge = "Balanced",
         description = "Balances silky continuous motion with crisp fast-action recovery and bidirectional occlusion fill.",
         defaultMasking = ArtifactMasking.WEAK,
         defaultGrid = MotionVectorGrid.FINE_8PX,
@@ -100,7 +100,7 @@ enum class SvpProfile(
     ),
     ANIME(
         label = "Anime / Cel",
-        badge = "ANIME • 85%",
+        badge = "Anime",
         description = "Strong artifact masking with wider motion blocks to preserve crisp ink outlines in 12–24fps animation.",
         defaultMasking = ArtifactMasking.MEDIUM,
         defaultGrid = MotionVectorGrid.COARSE_16PX,

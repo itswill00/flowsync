@@ -520,7 +520,7 @@ fun PlayerScreen(
                             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
                         ) {
                             Text(
-                                text = "NATIVE ${telemetry.sourceFps.toInt()} FPS",
+                                text = "Native ${telemetry.sourceFps.toInt()} fps",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = StageInkText,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -537,7 +537,7 @@ fun PlayerScreen(
                                 telemetry.targetFps.toInt()
                             }
                             Text(
-                                text = "FLOWSYNC $flowBadgeFps FPS",
+                                text = "FlowSync $flowBadgeFps fps",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = StageInkText,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -1139,7 +1139,7 @@ private fun PlayerControlsOverlay(
                                                     shape = SmoothCornerShape(4.dp)
                                                 ) {
                                                     Text(
-                                                        text = "ORIGINAL",
+                                                        text = "Original",
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = MaterialTheme.colorScheme.primary,
                                                         modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
@@ -1770,7 +1770,7 @@ private fun EmptyVideoStageOverlay(
                         shape = SmoothCornerShape(12.dp),
                         modifier = Modifier.testTag("empty_stage_home_button")
                     ) {
-                        Text("Browse Streams", fontWeight = FontWeight.SemiBold)
+                        Text("Open Home", fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

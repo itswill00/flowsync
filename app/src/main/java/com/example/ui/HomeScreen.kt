@@ -112,8 +112,8 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 840.dp),
-            contentPadding = PaddingValues(start = 20.dp, top = 18.dp, end = 20.dp, bottom = 104.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+            contentPadding = PaddingValues(start = 18.dp, top = 12.dp, end = 18.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // 1. Minimal Architectural Masthead
             item {
@@ -151,7 +151,7 @@ fun HomeScreen(
 
             // 4. Curated Cinema & High-Motion Showcase Carousel
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -219,7 +219,7 @@ fun HomeScreen(
 
             // 5. Recent Library (Single Grouped Architectural Sheet)
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     SectionHeader(
                         title = stringResource(R.string.section_recent_streams),
                         action = if (uiState.recentStreams.isNotEmpty()) {
@@ -429,7 +429,7 @@ private fun EditorialHeroCard(
         onClick = onOpenEngineLab,
         modifier = Modifier
             .fillMaxWidth()
-            .height(212.dp)
+            .height(120.dp)
             .clip(SmoothCornerShape(26.dp))
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -458,12 +458,12 @@ private fun EditorialHeroCard(
             Column(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .fillMaxWidth(0.68f)
-                    .padding(20.dp),
+                    .fillMaxWidth(0.72f)
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "${profile.badge.uppercase()} · $targetLabel",
+                    text = "${profile.badge} · $targetLabel",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -471,15 +471,15 @@ private fun EditorialHeroCard(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = stringResource(R.string.hero_title),
-                        style = MaterialTheme.typography.headlineLarge,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
-                        maxLines = 2
+                        maxLines = 1
                     )
                     Text(
                         text = stringResource(R.string.hero_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
@@ -489,7 +489,7 @@ private fun EditorialHeroCard(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "Calibrate engine",
+                        text = "Open engine lab",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -524,8 +524,8 @@ private fun StreamLauncherDock(
             .background(MaterialTheme.colorScheme.surfaceContainer)
     ) {
         Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -538,7 +538,7 @@ private fun StreamLauncherDock(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "YT · HLS · MP4",
+                    text = "YouTube · HLS · MP4",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -656,7 +656,7 @@ private fun StreamLauncherDock(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = "Local",
+                            text = "File",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -720,7 +720,7 @@ private fun EditorialStreamCard(
     Pressable(
         onClick = onClick,
         modifier = Modifier
-            .width(252.dp)
+            .width(220.dp)
             .clip(SmoothCornerShape(20.dp))
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .testTag("curated_stream_${stream.id}")
@@ -729,7 +729,7 @@ private fun EditorialStreamCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(138.dp)
+                    .height(120.dp)
                     .background(MaterialTheme.colorScheme.surfaceVariant)
             ) {
                 if (!stream.thumbnailUrl.isNullOrBlank()) {

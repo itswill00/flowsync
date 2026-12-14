@@ -103,7 +103,7 @@ internal fun SubtitleSyncStyleSheet(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "CAPTIONS & SYNC",
+                    text = "Subtitles",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -335,7 +335,7 @@ internal fun UpNextQueueSheet(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "PLAYLIST",
+                    text = "Playlist",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
