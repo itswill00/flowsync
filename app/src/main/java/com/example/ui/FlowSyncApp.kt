@@ -2,16 +2,13 @@ package com.example.ui
 
 import android.view.Surface
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -36,9 +33,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -181,30 +181,24 @@ fun FlowSyncApp(
                         .then(if (sampleBackdrop) Modifier.appBackdrop(navBackdrop) else Modifier)
                         .background(MaterialTheme.colorScheme.background)
                 ) {
-                    // One stable content slot: the keyed subtree survives fullscreen and
-                    // orientation changes without recreating GLSurfaceView, while a tab
-                    // change plays a short slide-and-fade over it.
-                    AnimatedContent(
-                        targetState = uiState.activeTab,
-                        transitionSpec = {
-                            val forward = targetState.ordinal > initialState.ordinal
-                            val enter = slideInHorizontally(animationSpec = tween(300)) { w ->
-                                if (forward) w / 8 else -w / 8
-                            } + fadeIn(animationSpec = tween(260))
-                            val exit = slideOutHorizontally(animationSpec = tween(300)) { w ->
-                                if (forward) -w / 8 else w / 8
-                            } + fadeOut(animationSpec = tween(200))
-                            enter togetherWith exit
-                        },
-                        label = "tab",
+                    // One stable content slot: the keyed subtree survives fullscreen
+                    // and orientation changes without recreating GLSurfaceView. The new
+                    // screen gives itself a short fade-in, so only one screen is
+                    // composed at a time (no cross-composition cost at the switch).
+                    val contentAlpha = remember(uiState.activeTab) { Animatable(0f) }
+                    LaunchedEffect(uiState.activeTab) {
+                        contentAlpha.animateTo(1f, animationSpec = tween(160))
+                    }
+                    Box(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                    ) { tab ->
+                            .graphicsLayer { alpha = contentAlpha.value }
+                    ) {
                         key("flowsync_primary_content_slot") {
                             Box(modifier = Modifier.fillMaxSize()) {
                                 ActiveTabContent(
-                                    tab = tab,
+                                    tab = uiState.activeTab,
                                 uiState = uiState,
                                 displayRefreshRates = displayRefreshRates,
                                 maxDisplayHz = maxDisplayHz,
@@ -259,10 +253,10 @@ fun FlowSyncApp(
                                 }
                             )
                         }
-                        }
                     }
                 }
             }
+        }
         }
 
         // The nav lives outside the Scaffold, as a direct sibling of the page
