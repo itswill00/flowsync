@@ -16,17 +16,17 @@ import androidx.graphics.shapes.toPath
 /**
  * A rounded rectangle with continuous ("squircle") corners. A plain rounded
  * corner joins a straight edge to a circular arc and shows a seam; this curves
- * the whole corner so the transition is smooth, the way the system surfaces are
- * drawn.
+ * the whole corner so the transition is smooth.
  *
  * It is a [CornerBasedShape] so it drops into Material's `Shapes`. The per-corner
  * sizes are ignored in favour of one [radius] because a continuous corner is only
  * well defined when all four match.
  *
- * The outline comes from [RoundedPolygon], which is heavier than a plain rounded
- * rect. [equals]/[hashCode] are implemented so the shape compares equal across
- * recompositions and Compose can cache the outline per size instead of rebuilding
- * it on every frame.
+ * Building the outline allocates a [RoundedPolygon] and a path, which is far more
+ * expensive than a plain rounded rect. During a scroll that cost lands on every
+ * card on every frame, so the outline is cached by size and radius. The cache is
+ * shared across the (value-equal) shape instances Compose rebuilds, and is
+ * bounded so it cannot grow without limit.
  */
 class SmoothCornerShape(
     private val radius: Dp,
@@ -50,6 +50,10 @@ class SmoothCornerShape(
         }
         val r = maxOf(topStart, topEnd, bottomEnd, bottomStart)
             .coerceAtMost(size.minDimension / 2f)
+        val key = OutlineKey(size.width, size.height, r, smoothing)
+
+        outlineCache.get(key)?.let { return it }
+
         val polygon = RoundedPolygon.rectangle(
             width = size.width,
             height = size.height,
@@ -57,7 +61,9 @@ class SmoothCornerShape(
             centerX = size.width / 2f,
             centerY = size.height / 2f
         )
-        return Outline.Generic(polygon.toPath().asComposePath())
+        val outline = Outline.Generic(polygon.toPath().asComposePath())
+        outlineCache.put(key, outline)
+        return outline
     }
 
     override fun copy(
@@ -76,4 +82,21 @@ class SmoothCornerShape(
     override fun hashCode(): Int = 31 * radius.hashCode() + smoothing.hashCode()
 
     override fun toString(): String = "SmoothCornerShape(radius=$radius, smoothing=$smoothing)"
+
+    private data class OutlineKey(
+        val width: Float,
+        val height: Float,
+        val radius: Float,
+        val smoothing: Float
+    )
+
+    private companion object {
+        // Access-ordered LRU: the hottest (current size) entries survive, and the
+        // map is capped so a scroll through many sizes cannot grow it forever.
+        val outlineCache = object : LinkedHashMap<OutlineKey, Outline>(64, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<OutlineKey, Outline>): Boolean =
+                size > MAX_CACHED_OUTLINES
+        }
+        private const val MAX_CACHED_OUTLINES = 96
+    }
 }
