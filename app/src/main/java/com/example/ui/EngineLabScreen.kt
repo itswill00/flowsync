@@ -138,7 +138,7 @@ fun EngineLabScreen(
             // One quiet way back to the defaults, without clearing the subtitle style.
             item {
                 GhostButton(
-                    text = "Reset engine settings",
+                    text = stringResource(R.string.engine_reset),
                     onClick = {
                         val defaults = SvpConfig()
                         onUpdateConfig { defaults.copy(subtitleStyle = it.subtitleStyle) }
@@ -183,12 +183,12 @@ private fun VersionFooter() {
 private fun Masthead() {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
-            text = "Engine",
+            text = stringResource(R.string.engine_title),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground
         )
         Text(
-            text = "Smoothing and performance settings for this device.",
+            text = stringResource(R.string.engine_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -204,11 +204,11 @@ private fun HardwareCard(capabilities: GpuCapabilities) {
         else -> "GLES 2.0"
     }
 
-    LabCard(title = "Hardware", subtitle = capabilities.glRenderer) {
+    LabCard(title = stringResource(R.string.engine_hardware), subtitle = capabilities.glRenderer) {
         Row(modifier = Modifier.fillMaxWidth()) {
-            StatCell(label = "Cores", value = "${capabilities.cpuCores}×", modifier = Modifier.weight(1f))
-            StatCell(label = "Panel", value = "${capabilities.maxDisplayHz.toInt()} Hz", modifier = Modifier.weight(1f))
-            StatCell(label = "Pipeline", value = pipeline, modifier = Modifier.weight(1f))
+            StatCell(label = stringResource(R.string.engine_cores), value = "${capabilities.cpuCores}×", modifier = Modifier.weight(1f))
+            StatCell(label = stringResource(R.string.engine_panel), value = "${capabilities.maxDisplayHz.toInt()} Hz", modifier = Modifier.weight(1f))
+            StatCell(label = stringResource(R.string.engine_pipeline), value = pipeline, modifier = Modifier.weight(1f))
         }
         Text(
             text = capabilities.optimizationNote,
@@ -446,7 +446,7 @@ private fun ComputeCard(
 ) {
     LabCard(
         title = stringResource(R.string.label_compute_backend),
-        subtitle = "Pipeline choice and CPU worker allocation."
+        subtitle = stringResource(R.string.engine_subtitle_compute)
     ) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -468,7 +468,7 @@ private fun ComputeCard(
         )
 
         SliderRow(
-            label = "CPU threads",
+            label = stringResource(R.string.engine_cpu_threads),
             valueText = "${config.cpuThreads} / ${capabilities.cpuCores} cores",
             value = config.cpuThreads.toFloat(),
             onValueChange = { value ->
@@ -489,7 +489,7 @@ private fun MotionCard(
 ) {
     LabCard(
         title = stringResource(R.string.label_interpolation_profile),
-        subtitle = "Preset, target rate, smoothing and film look."
+        subtitle = stringResource(R.string.engine_subtitle_motion)
     ) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -572,8 +572,8 @@ private fun PrecisionCard(
     onUpdateConfig: ((SvpConfig) -> SvpConfig) -> Unit
 ) {
     LabCard(
-        title = "Precision",
-        subtitle = "Vector grid, masking and scene-cut sensitivity."
+        title = stringResource(R.string.engine_precision),
+        subtitle = stringResource(R.string.engine_subtitle_precision)
     ) {
         SubLabel(text = stringResource(R.string.label_vector_grid))
         FlowRow(
@@ -623,26 +623,26 @@ private fun OverlaysCard(
     onUpdateConfig: ((SvpConfig) -> SvpConfig) -> Unit
 ) {
     LabCard(
-        title = "Overlays",
-        subtitle = "Optional visuals drawn over playback."
+        title = stringResource(R.string.engine_overlays),
+        subtitle = stringResource(R.string.engine_subtitle_overlays)
     ) {
         ToggleRow(
             title = stringResource(R.string.label_split_compare),
-            subtitle = "Compare native and interpolated output side by side.",
+            subtitle = stringResource(R.string.engine_toggle_split_subtitle),
             checked = config.splitScreenCompare,
             onCheckedChange = { checked -> onUpdateConfig { it.copy(splitScreenCompare = checked) } },
             tag = "toggle_split_compare"
         )
         ToggleRow(
             title = stringResource(R.string.label_vector_overlay),
-            subtitle = "Draw live optical flow vectors over playback.",
+            subtitle = stringResource(R.string.engine_toggle_vectors_subtitle),
             checked = config.showMotionVectors,
             onCheckedChange = { checked -> onUpdateConfig { it.copy(showMotionVectors = checked) } },
             tag = "toggle_vector_overlay"
         )
         ToggleRow(
             title = stringResource(R.string.label_telemetry_hud),
-            subtitle = "Show live source and output FPS, compute time and engine.",
+            subtitle = stringResource(R.string.engine_toggle_stats_subtitle),
             checked = config.showTelemetryHud,
             onCheckedChange = { checked -> onUpdateConfig { it.copy(showTelemetryHud = checked) } },
             tag = "toggle_telemetry_hud"
@@ -657,8 +657,8 @@ private fun PlaybackCard(
     onUpdateConfig: ((SvpConfig) -> SvpConfig) -> Unit
 ) {
     LabCard(
-        title = "Playback",
-        subtitle = "Audio and queue behavior when you leave the player."
+        title = stringResource(R.string.engine_playback),
+        subtitle = stringResource(R.string.engine_subtitle_playback)
     ) {
         ToggleRow(
             title = stringResource(R.string.label_background_audio),
@@ -685,7 +685,7 @@ private fun ThemeCard(
 ) {
     LabCard(
         title = stringResource(R.string.label_appearance),
-        subtitle = "Light, dark, or follow the system setting."
+        subtitle = stringResource(R.string.engine_subtitle_theme)
     ) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),

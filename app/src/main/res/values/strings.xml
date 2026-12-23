@@ -101,4 +101,24 @@
     <string name="label_picture_saturation">Saturation</string>
     <string name="label_picture_warmth">Warmth</string>
     <string name="label_picture_sharpness">Sharpening</string>
+    <string name="engine_title">Engine</string>
+    <string name="engine_subtitle">Smoothing and performance settings for this device.</string>
+    <string name="engine_hardware">Hardware</string>
+    <string name="engine_subtitle_compute">Pipeline choice and CPU worker allocation.</string>
+    <string name="engine_subtitle_motion">Preset, target rate, smoothing and film look.</string>
+    <string name="engine_precision">Precision</string>
+    <string name="engine_subtitle_precision">Vector grid, masking and scene-cut sensitivity.</string>
+    <string name="engine_overlays">Overlays</string>
+    <string name="engine_subtitle_overlays">Optional visuals drawn over playback.</string>
+    <string name="engine_toggle_split_subtitle">Compare native and interpolated output side by side.</string>
+    <string name="engine_toggle_vectors_subtitle">Draw live optical flow vectors over playback.</string>
+    <string name="engine_toggle_stats_subtitle">Show live source and output FPS, compute time and engine.</string>
+    <string name="engine_playback">Playback</string>
+    <string name="engine_subtitle_playback">Audio and queue behavior when you leave the player.</string>
+    <string name="engine_subtitle_theme">Light, dark, or follow the system setting.</string>
+    <string name="engine_reset">Reset engine settings</string>
+    <string name="engine_cpu_threads">CPU threads</string>
+    <string name="engine_cores">Cores</string>
+    <string name="engine_panel">Panel</string>
+    <string name="engine_pipeline">Pipeline</string>
 </resources>

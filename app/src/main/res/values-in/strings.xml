@@ -101,4 +101,24 @@
     <string name="label_picture_saturation">Saturasi</string>
     <string name="label_picture_warmth">Kehangatan</string>
     <string name="label_picture_sharpness">Ketajaman</string>
+    <string name="engine_title">Mesin</string>
+    <string name="engine_subtitle">Pengaturan kehalusan dan performa untuk perangkat ini.</string>
+    <string name="engine_hardware">Perangkat keras</string>
+    <string name="engine_subtitle_compute">Pilihan pipeline dan alokasi thread CPU.</string>
+    <string name="engine_subtitle_motion">Preset, target laju, kehalusan, dan tampilan film.</string>
+    <string name="engine_precision">Presisi</string>
+    <string name="engine_subtitle_precision">Grid vektor, masking, dan sensitivitas pergantian adegan.</string>
+    <string name="engine_overlays">Overlay</string>
+    <string name="engine_subtitle_overlays">Tampilan opsional di atas pemutaran.</string>
+    <string name="engine_toggle_split_subtitle">Bandingkan sumber asli dan hasil interpolasi berdampingan.</string>
+    <string name="engine_toggle_vectors_subtitle">Tampilkan vektor aliran gerak di atas pemutaran.</string>
+    <string name="engine_toggle_stats_subtitle">Tampilkan FPS sumber dan keluaran, waktu komputasi, dan mesin.</string>
+    <string name="engine_playback">Pemutaran</string>
+    <string name="engine_subtitle_playback">Perilaku audio dan antrean saat keluar dari pemutar.</string>
+    <string name="engine_subtitle_theme">Terang, gelap, atau ikuti pengaturan sistem.</string>
+    <string name="engine_reset">Atur ulang pengaturan mesin</string>
+    <string name="engine_cpu_threads">Thread CPU</string>
+    <string name="engine_cores">Inti</string>
+    <string name="engine_panel">Panel</string>
+    <string name="engine_pipeline">Pipeline</string>
 </resources>
