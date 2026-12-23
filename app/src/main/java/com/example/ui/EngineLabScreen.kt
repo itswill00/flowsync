@@ -33,15 +33,19 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import androidx.core.content.pm.PackageInfoCompat
 import com.example.data.AppThemeMode
 import com.example.data.ArtifactMasking
 import com.example.data.BenchmarkGridResult
@@ -145,7 +149,32 @@ fun EngineLabScreen(
                         .testTag("reset_engine_defaults_button")
                 )
             }
+
+            item { VersionFooter() }
         }
+    }
+}
+
+/** Shows which build is installed, so a test APK is easy to confirm. */
+@Composable
+private fun VersionFooter() {
+    val context = LocalContext.current
+    val label = remember(context) {
+        runCatching {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            "FlowSync ${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
+        }.getOrNull().orEmpty()
+    }
+    if (label.isNotBlank()) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp)
+        )
     }
 }
 
