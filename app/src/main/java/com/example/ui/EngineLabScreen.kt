@@ -130,6 +130,21 @@ fun EngineLabScreen(
             item { PlaybackCard(config = config, onUpdateConfig = onUpdateConfig) }
 
             item { ThemeCard(themeMode = themeMode, onSetThemeMode = onSetThemeMode) }
+
+            // One quiet way back to the defaults, without clearing the subtitle style.
+            item {
+                GhostButton(
+                    text = "Reset engine settings",
+                    onClick = {
+                        val defaults = SvpConfig()
+                        onUpdateConfig { defaults.copy(subtitleStyle = it.subtitleStyle) }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("reset_engine_defaults_button")
+                )
+            }
         }
     }
 }
