@@ -846,15 +846,20 @@ private fun RecentLibraryRow(
 ) {
     val resumable = progress?.takeIf { it.isResumable }
 
-    Row(
+    Pressable(
+        onClick = onPlay,
+        pressedScale = 0.985f,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onPlay)
-            .padding(horizontal = 14.dp, vertical = 12.dp)
-            .testTag("recent_stream_item"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+            .testTag("recent_stream_item")
     ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
         Box(
             modifier = Modifier
                 .size(width = 72.dp, height = 46.dp)
@@ -970,6 +975,7 @@ private fun RecentLibraryRow(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp)
             )
+        }
         }
     }
 }
