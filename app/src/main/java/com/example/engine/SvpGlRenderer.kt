@@ -38,13 +38,13 @@ import kotlin.math.max
 /**
  * Real-time SVP-style OpenGL ES Motion-Compensated Frame Interpolation Renderer.
  *
- * Upgraded GPU Pyramid Pipeline:
+ * GPU block-matching pipeline (the same motion model as CpuMotionEstimator):
  *   1. Captures hardware-decoded ExoPlayer frames via SurfaceTexture (OES).
- *   2. Builds a 3-level Luma + Spatial Gradient pyramid (80x45 -> 160x90 -> 320x180).
- *   3. Computes Coarse-to-Fine Bidirectional Optical Flow (Forward prev->curr + Backward curr->prev)
- *      in native GLES 3.0 `RGBA16F` half-float precision (with `RGBA8` fallback).
- *   4. Fuses forward/backward vectors with zero-stall GPU scene-cut detection and occlusion balance.
- *   5. Warps frames bidirectionally at full display resolution with SVP Single-Sided Occlusion Fill.
+ *   2. Packs both frames' luma and runs a dense 4x4-tap SAD with a zero-motion bias.
+ *   3. Refines each block with a diamond search plus two-stage parabolic sub-pixel fit,
+ *      then a 3x3 median that also emits a divergence/occlusion measure.
+ *   4. Warps at full display resolution with an occlusion-aware blend and a flow-agnostic
+ *      warp-vs-raw fallback for artifacts.
  */
 class SvpGlRenderer(
     private val displayRefreshRates: List<Float>,
@@ -506,10 +506,10 @@ class SvpGlRenderer(
 
             val backendLabel = if (useGpuFlow) {
                 when {
-                    detectedCapabilities.isAdreno && useFp16Flow -> "ADRENO • PYR FP16"
-                    useFp16Flow -> "GPU • PYR FP16"
-                    detectedCapabilities.isAdreno -> "ADRENO • PYR 8B"
-                    else -> "GPU • PYR 8B"
+                    detectedCapabilities.isAdreno && useFp16Flow -> "Adreno · FP16"
+                    useFp16Flow -> "GPU · FP16"
+                    detectedCapabilities.isAdreno -> "Adreno · 8-bit"
+                    else -> "GPU · 8-bit"
                 }
             } else {
                 "CPU • ${cfg.cpuThreads}T"
