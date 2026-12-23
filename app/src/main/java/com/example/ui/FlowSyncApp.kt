@@ -148,13 +148,25 @@ fun FlowSyncApp(
         // uses the solid fallback instead of sampling a backdrop.
         val sampleBackdrop = showNav && uiState.activeTab != AppTab.PLAYER
 
-        val navItems = NAV_ITEMS.map { item ->
-            GlassNavItem(
-                label = stringResource(item.labelRes),
-                icon = item.unselectedIcon,
-                selectedIcon = item.selectedIcon,
-                tag = item.tag
-            )
+        val navHomeLabel = stringResource(R.string.nav_home)
+        val navPlayerLabel = stringResource(R.string.nav_player)
+        val navEngineLabel = stringResource(R.string.nav_engine)
+        val navItems = remember(navHomeLabel, navPlayerLabel, navEngineLabel) {
+            NAV_ITEMS.map { item ->
+                GlassNavItem(
+                    label = when (item.tab) {
+                        AppTab.HOME -> navHomeLabel
+                        AppTab.PLAYER -> navPlayerLabel
+                        AppTab.ENGINE -> navEngineLabel
+                    },
+                    icon = item.unselectedIcon,
+                    selectedIcon = item.selectedIcon,
+                    tag = item.tag
+                )
+            }
+        }
+        val onNavSelect: (Int) -> Unit = remember(onSelectTab) {
+            { index -> onSelectTab(NAV_ITEMS[index].tab) }
         }
         val activeIndex = NAV_ITEMS.indexOfFirst { it.tab == uiState.activeTab }.coerceAtLeast(0)
         val navBackdrop = rememberAppBackdrop()
@@ -275,7 +287,7 @@ fun FlowSyncApp(
             AppGlassNav(
                 items = navItems,
                 activeIndex = activeIndex,
-                onSelect = { onSelectTab(NAV_ITEMS[it].tab) },
+                onSelect = onNavSelect,
                 backdrop = if (sampleBackdrop) navBackdrop else null,
                 modifier = Modifier.fillMaxWidth()
             )
