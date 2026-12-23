@@ -144,7 +144,7 @@ internal fun PortraitStudioConsole(
             ) {
                 QuickAction(
                     icon = Icons.Filled.Compare,
-                    label = "Compare",
+                    label = stringResource(R.string.console_compare),
                     active = config.splitScreenCompare,
                     onClick = { onUpdateSvpConfig { it.copy(splitScreenCompare = !it.splitScreenCompare) } },
                     tag = "quick_toggle_split",
@@ -152,7 +152,7 @@ internal fun PortraitStudioConsole(
                 )
                 QuickAction(
                     icon = Icons.Filled.GridOn,
-                    label = "Vectors",
+                    label = stringResource(R.string.console_vectors),
                     active = config.showMotionVectors,
                     onClick = { onUpdateSvpConfig { it.copy(showMotionVectors = !it.showMotionVectors) } },
                     tag = "quick_toggle_vectors",
@@ -160,7 +160,7 @@ internal fun PortraitStudioConsole(
                 )
                 QuickAction(
                     icon = Icons.Filled.Visibility,
-                    label = "Stats",
+                    label = stringResource(R.string.console_stats),
                     active = config.showTelemetryHud,
                     onClick = { onUpdateSvpConfig { it.copy(showTelemetryHud = !it.showTelemetryHud) } },
                     tag = "quick_toggle_hud",
@@ -168,7 +168,7 @@ internal fun PortraitStudioConsole(
                 )
                 QuickAction(
                     icon = Icons.Filled.Tune,
-                    label = "Tune",
+                    label = stringResource(R.string.console_tune),
                     active = !config.pictureTuning.isNeutral,
                     onClick = onOpenSvpSheet,
                     tag = "quick_open_tune_sheet",
@@ -212,7 +212,7 @@ internal fun PortraitStudioConsole(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "All motion settings",
+                        text = stringResource(R.string.console_all_settings),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )

@@ -486,7 +486,7 @@ private fun EditorialHeroCard(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "Open engine lab",
+                        text = stringResource(R.string.hero_cta),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )

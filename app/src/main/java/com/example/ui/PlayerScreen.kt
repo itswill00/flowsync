@@ -1767,12 +1767,12 @@ private fun EmptyVideoStageOverlay(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                text = if (!errorMessage.isNullOrBlank()) "Playback Interrupted" else "No Active Video",
+                text = if (!errorMessage.isNullOrBlank()) stringResource(R.string.player_interrupted) else stringResource(R.string.player_no_video),
                 style = MaterialTheme.typography.titleMedium,
                 color = if (!errorMessage.isNullOrBlank()) StageAccent else StageInkText
             )
             Text(
-                text = errorMessage ?: "Pick a showcase film, paste a URL, or open a local video file to begin.",
+                text = errorMessage ?: stringResource(R.string.player_empty_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = StageMutedText,
                 textAlign = TextAlign.Center,
@@ -1811,7 +1811,7 @@ private fun EmptyVideoStageOverlay(
                         shape = SmoothCornerShape(12.dp),
                         modifier = Modifier.testTag("empty_stage_home_button")
                     ) {
-                        Text("Open Home", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.player_open_home), fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

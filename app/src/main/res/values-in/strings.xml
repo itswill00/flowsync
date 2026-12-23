@@ -121,4 +121,14 @@
     <string name="engine_cores">Inti</string>
     <string name="engine_panel">Panel</string>
     <string name="engine_pipeline">Pipeline</string>
+    <string name="hero_cta">Buka mesin</string>
+    <string name="console_compare">Banding</string>
+    <string name="console_vectors">Vektor</string>
+    <string name="console_stats">Statistik</string>
+    <string name="console_tune">Atur</string>
+    <string name="console_all_settings">Semua pengaturan gerak</string>
+    <string name="player_no_video">Tidak ada video</string>
+    <string name="player_interrupted">Pemutaran terganggu</string>
+    <string name="player_empty_body">Pilih video contoh, tempel tautan, atau buka file video lokal untuk mulai.</string>
+    <string name="player_open_home">Buka Beranda</string>
 </resources>

@@ -121,4 +121,14 @@
     <string name="engine_cores">Cores</string>
     <string name="engine_panel">Panel</string>
     <string name="engine_pipeline">Pipeline</string>
+    <string name="hero_cta">Open engine lab</string>
+    <string name="console_compare">Compare</string>
+    <string name="console_vectors">Vectors</string>
+    <string name="console_stats">Stats</string>
+    <string name="console_tune">Tune</string>
+    <string name="console_all_settings">All motion settings</string>
+    <string name="player_no_video">No active video</string>
+    <string name="player_interrupted">Playback interrupted</string>
+    <string name="player_empty_body">Pick a sample clip, paste a link, or open a local video file to begin.</string>
+    <string name="player_open_home">Open Home</string>
 </resources>
