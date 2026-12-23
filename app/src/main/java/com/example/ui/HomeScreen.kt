@@ -69,6 +69,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import com.example.R
 import com.example.data.AppThemeMode
 import com.example.data.CuratedTestStream
@@ -77,6 +78,7 @@ import com.example.data.RecentStreamItem
 import com.example.data.StreamSourceType
 import com.example.data.VideoProgressEntry
 import com.example.ui.components.Pressable
+import com.example.ui.components.ShimmerBox
 import com.example.ui.components.PrimaryButton
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.glassSurface
@@ -705,11 +707,12 @@ private fun EditorialStreamCard(
                     .background(MaterialTheme.colorScheme.surfaceVariant)
             ) {
                 if (!stream.thumbnailUrl.isNullOrBlank()) {
-                    AsyncImage(
+                    SubcomposeAsyncImage(
                         model = stream.thumbnailUrl,
                         contentDescription = stream.title,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        loading = { ShimmerBox(Modifier.fillMaxSize(), corner = 0.dp) }
                     )
                     Box(
                         modifier = Modifier
@@ -860,11 +863,12 @@ private fun RecentLibraryRow(
             contentAlignment = Alignment.Center
         ) {
             if (!item.thumbnailUrl.isNullOrBlank()) {
-                AsyncImage(
+                SubcomposeAsyncImage(
                     model = item.thumbnailUrl,
                     contentDescription = item.title,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    loading = { ShimmerBox(Modifier.fillMaxSize(), corner = 0.dp) }
                 )
             } else {
                 Icon(
