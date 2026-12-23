@@ -484,7 +484,7 @@ internal fun QuickSvpTuneSheet(
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.label_fullscreen_scale_mode).uppercase(),
+                text = stringResource(R.string.label_fullscreen_scale_mode),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -505,7 +505,7 @@ internal fun QuickSvpTuneSheet(
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.label_interpolation_profile).uppercase(),
+                text = stringResource(R.string.label_interpolation_profile),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -611,7 +611,7 @@ internal fun QuickSvpTuneSheet(
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.label_artifact_masking).uppercase(),
+                text = stringResource(R.string.label_artifact_masking),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -632,7 +632,7 @@ internal fun QuickSvpTuneSheet(
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.label_vector_grid).uppercase(),
+                text = stringResource(R.string.label_vector_grid),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

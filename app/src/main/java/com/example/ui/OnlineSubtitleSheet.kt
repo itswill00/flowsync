@@ -471,7 +471,7 @@ fun OnlineSubtitleSheetContent(
                                     )
                                     Text(
                                         text = listOfNotNull(
-                                            match.type.uppercase(),
+                                            match.type,
                                             match.year,
                                             match.imdbId
                                         ).joinToString(" · "),

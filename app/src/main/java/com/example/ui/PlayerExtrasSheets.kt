@@ -171,7 +171,7 @@ internal fun SubtitleSyncStyleSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.label_subtitle_delay).uppercase(),
+                    text = stringResource(R.string.label_subtitle_delay),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -241,7 +241,7 @@ internal fun SubtitleSyncStyleSheet(
         // Text Size Presets
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.label_subtitle_size).uppercase(),
+                text = stringResource(R.string.label_subtitle_size),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -264,7 +264,7 @@ internal fun SubtitleSyncStyleSheet(
         // Vertical Position Presets
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.label_subtitle_position).uppercase(),
+                text = stringResource(R.string.label_subtitle_position),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -287,7 +287,7 @@ internal fun SubtitleSyncStyleSheet(
         // Backdrop Contrast Presets
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.label_subtitle_backdrop).uppercase(),
+                text = stringResource(R.string.label_subtitle_backdrop),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
